@@ -81,6 +81,44 @@
 })();
 
 // =======================================================
+// ===== BAGIAN 1B: TEMA EDITORIAL IVORY & OBSIDIAN DARK =====
+// =======================================================
+(function initTheme() {
+  const toggleBtn = document.getElementById("theme-toggle-btn");
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("adna_theme");
+  } catch {
+    savedTheme = null;
+  }
+  const prefersDark =
+    window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const initialTheme = savedTheme || (prefersDark ? "dark" : "dark");
+
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      document.body.setAttribute("data-theme", "dark");
+    } else {
+      document.body.removeAttribute("data-theme");
+    }
+    try {
+      localStorage.setItem("adna_theme", theme);
+    } catch {
+      // Ignore storage error
+    }
+  }
+
+  applyTheme(initialTheme);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const isDark = document.body.getAttribute("data-theme") === "dark";
+      applyTheme(isDark ? "light" : "dark");
+    });
+  }
+})();
+
+// =======================================================
 // ===== BAGIAN 2: LOGIKA UTAMA DENGAN SEMUA PERBAIKAN =====
 // =======================================================
 document.addEventListener("DOMContentLoaded", () => {
