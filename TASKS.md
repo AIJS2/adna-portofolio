@@ -49,8 +49,8 @@
 
 ## V. Section 04 (Contact Hub), Technical SEO & Local Security Pen-Testing
 
-- [ ] **Task 21:** Overhaul Section 04 (`Contact Page`) with an interactive **Project Inquiry & Direct Message Composer** (Name, Email, Project Scope selector pills, Message body, smart `mailto:` generator, and 1-click `Copy Email` button with clipboard toast notification)
-- [ ] **Task 22:** Upgrade the Social & Professional Presence directory on Section 04 (GitHub, LinkedIn, X/Twitter, Instagram, Direct Email) with high-contrast editorial cards and handle badges
+- [x] **Task 21:** Overhaul Section 04 (`Contact Page`) with an interactive **Project Inquiry & Direct Message Composer** (Name, Email, Project Scope selector pills, Message body, smart `mailto:` generator, and 1-click `Copy Email` button with clipboard toast notification)
+- [x] **Task 22:** Upgrade the Social & Professional Presence directory on Section 04 (GitHub, LinkedIn, X/Twitter, Instagram, Direct Email) with high-contrast editorial cards and handle badges
 - [ ] **Task 23:** Remediate Open Graph, Twitter Card, and Canonical SEO tags in `index.html` — replace the placeholder Imgur URL with `https://adnaiz.site/images/ADNA_OG.jpg`, add `<link rel="canonical" href="https://adnaiz.site/" />`, and complete `twitter:*` & `og:*` metadata
 - [ ] **Task 24:** Add Schema.org JSON-LD Structured Data (`@graph` with `Person`, `WebSite`, and `ItemList` of `SoftwareApplication` portfolio works) in `index.html` for rich search engine & AI citation visibility
 - [ ] **Task 25:** Create production `robots.txt` and `sitemap.xml` files for `https://adnaiz.site/`
