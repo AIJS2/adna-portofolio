@@ -466,6 +466,158 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // --- CASE STUDY FILTERING & DEEP-DIVE MODAL ---
+  const CASE_STUDIES = {
+    "f1-telemetry": {
+      kicker: "FLAGSHIP CASE STUDY // 01 · FULL-STACK TELEMETRY",
+      title: "F1 Pit Wall · Full-Stack Telemetry & Championship Intelligence",
+      overview:
+        "A high-density Formula 1 Pit Wall & FIA Broadcast Telemetry Console built with FastAPI (Python 3.12) and React 19 + TypeScript 5.7 + Tailwind CSS v4. Combines FastF1 and OpenF1 timing archives with a two-tier Redis + atomic file-cache layer.",
+      highlights: [
+        "Real-time SignalR Live Timing Tower with FIA track status flags, Pirelli compound history, and sector split capsules.",
+        "Dual-source resilience pipeline: FastF1 primary telemetry with automatic OpenF1 lap-derived fallback.",
+        "Interactive 60fps Ghost Race lap replay, Speed/Throttle/Brake/Delta trace charts, and mathematical WDC/WCC clinch simulator.",
+        "Hardened with SlowAPI trusted-proxy rate limiting, timing-safe X-API-Key cache-purge auth, and strict SSRF host validation.",
+      ],
+      metrics: [
+        "374 Automated Tests passing (293 Vitest frontend + 81 Python unittest backend).",
+        "10s connect / 30s read bounded upstream timeouts with stale-while-error cache recovery.",
+        "Zero-jitter tabular-nums typography across all lap times, deltas, and speed traps.",
+      ],
+      stack: ["FastAPI", "Python 3.12", "React 19", "TypeScript 5.7", "Tailwind CSS v4", "Redis", "FastF1 / OpenF1", "Docker Compose"],
+    },
+    "adna-engine": {
+      kicker: "CASE STUDY // 02 · INTERACTIVE WEB ARCHITECTURE",
+      title: "ADNA. Kinetic Editorial Portfolio Engine (adnaiz.site)",
+      overview:
+        "Zero-dependency interactive portfolio engine designed for instant load performance, tactile spring-physics horizontal navigation, and dual-theme editorial aesthetics.",
+      highlights: [
+        "Sleep-at-rest requestAnimationFrame spring physics loop that consumes 0% CPU when idle.",
+        "Multi-modal navigation supporting mouse drag, trackpad wheel, pagination dots, and keyboard shortcuts (1-4, Arrows, T, Esc).",
+        "Dual-theme CSS custom property system (Editorial Warm Ivory & Obsidian Studio Dark) with system sync.",
+      ],
+      metrics: [
+        "Zero third-party JS dependencies; 100% inline SVG iconography.",
+        "1.6s streamlined intro sequence with sessionStorage instant repeat bypass and prefers-reduced-motion support.",
+        "Complete Schema.org JSON-LD graph, Open Graph, and strict Content-Security-Policy.",
+      ],
+      stack: ["HTML5", "CSS3 Design Tokens", "Vanilla ES2024", "Spring Physics", "Schema.org JSON-LD"],
+    },
+    "security-suite": {
+      kicker: "CASE STUDY // 03 · APPLICATION SECURITY & RESILIENCE",
+      title: "Full-Stack Security Audit & Chaos Verification Suite",
+      overview:
+        "Comprehensive local static and dynamic security engineering suite covering OWASP Top 10 defences across Python API backends and modern frontend SPAs.",
+      highlights: [
+        "Eliminated DOM XSS sinks, reverse tabnabbing vectors, and untrusted third-party audio/media origins.",
+        "Implemented constant-time secrets.compare_digest authentication and trusted-proxy X-Forwarded-For validation.",
+        "Automated chaos testing for corrupted cache recovery, upstream 503 degradation, and rate-limit bursts.",
+      ],
+      metrics: [
+        "100% remediation of High/Medium static & local dynamic audit findings.",
+        "Strict CSP, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, and Referrer-Policy enforcement.",
+      ],
+      stack: ["OWASP Top 10", "Python Unittest", "Vitest", "CSP / HSTS", "SlowAPI"],
+    },
+    "circuit-vector": {
+      kicker: "CASE STUDY // 04 · GEOSPATIAL & TELEMETRY RENDERING",
+      title: "Geospatial Circuit Vector & Sector Domination Engine",
+      overview:
+        "Interactive SVG and HTML5 Canvas rendering engine mapping all 24 FIA Formula 1 circuits with real-time car telemetry interpolation and sector dominance overlays.",
+      highlights: [
+        "Multi-mode track visualization switching seamlessly between Corner Numbers, Aero/DRS Zones, and Speed Traps.",
+        "Synchronized cursor distance ruler linking circuit coordinates with speed, throttle, and time-delta charts.",
+        "Hardware-accelerated 60fps canvas animation loop with visibility-change pause optimization.",
+      ],
+      metrics: [
+        "24 Grand Prix circuit vector geometries with high-contrast dark-mode readability.",
+        "Sub-16ms frame budget during multi-car live timing and ghost duel playback.",
+      ],
+      stack: ["SVG Geometry", "HTML5 Canvas", "TypeScript", "Recharts", "Framer Motion"],
+    },
+  };
+
+  const filterPills = document.querySelectorAll(".filter-pill");
+  const projectCards = document.querySelectorAll(".project-card");
+  filterPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const cat = pill.getAttribute("data-filter") || "all";
+      filterPills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle("is-active", active);
+        p.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      projectCards.forEach((card) => {
+        const cardCat = card.getAttribute("data-category");
+        const visible = cat === "all" || cardCat === cat;
+        card.classList.toggle("is-hidden", !visible);
+      });
+    });
+  });
+
+  const modalEl = document.getElementById("project-modal");
+  const modalKicker = document.getElementById("modal-project-kicker");
+  const modalTitle = document.getElementById("modal-project-title");
+  const modalOverview = document.getElementById("modal-project-overview");
+  const modalHighlights = document.getElementById("modal-project-highlights");
+  const modalMetrics = document.getElementById("modal-project-metrics");
+  const modalStack = document.getElementById("modal-project-stack");
+  const modalCloseBtn = document.getElementById("modal-close-btn");
+
+  function openProjectModal(projectId) {
+    const data = CASE_STUDIES[projectId];
+    if (!data || !modalEl) return;
+    if (modalKicker) modalKicker.textContent = data.kicker;
+    if (modalTitle) modalTitle.textContent = data.title;
+    if (modalOverview) modalOverview.textContent = data.overview;
+
+    if (modalHighlights) {
+      modalHighlights.textContent = "";
+      data.highlights.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        modalHighlights.appendChild(li);
+      });
+    }
+    if (modalMetrics) {
+      modalMetrics.textContent = "";
+      data.metrics.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        modalMetrics.appendChild(li);
+      });
+    }
+    if (modalStack) {
+      modalStack.textContent = "";
+      data.stack.forEach((tag) => {
+        const span = document.createElement("span");
+        span.textContent = tag;
+        modalStack.appendChild(span);
+      });
+    }
+    modalEl.classList.add("is-open");
+    modalEl.setAttribute("aria-hidden", "false");
+    if (modalCloseBtn) modalCloseBtn.focus();
+  }
+
+  function closeProjectModal() {
+    if (!modalEl) return;
+    modalEl.classList.remove("is-open");
+    modalEl.setAttribute("aria-hidden", "true");
+  }
+
+  document.addEventListener("click", (e) => {
+    const openBtn = e.target.closest("[data-open-project]");
+    if (openBtn) {
+      const pid = openBtn.getAttribute("data-open-project");
+      openProjectModal(pid);
+      return;
+    }
+    if (e.target.closest("[data-close-modal]") || e.target.closest("#modal-close-btn")) {
+      closeProjectModal();
+    }
+  });
+
   // --- ANIMASI SLIDER (SLEEP-AT-REST PHYSICS ENGINE) ---
   function animateSlider() {
     if (!slider || !handle) {

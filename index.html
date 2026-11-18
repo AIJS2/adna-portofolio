@@ -542,6 +542,43 @@
         <polyline points="9 18 15 12 9 6"></polyline>
       </svg>
     </div>
+
+    <!-- ===== INTERACTIVE CASE STUDY DEEP-DIVE MODAL ===== -->
+    <div
+      id="project-modal"
+      class="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modal-project-title"
+    >
+      <div class="project-modal-backdrop" data-close-modal="true"></div>
+      <div class="project-modal-dialog" role="document">
+        <div class="modal-header">
+          <div>
+            <span class="modal-kicker" id="modal-project-kicker">CASE STUDY DEEP DIVE</span>
+            <h3 class="modal-title" id="modal-project-title">Project Architecture</h3>
+          </div>
+          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close case study modal">
+            ESC ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-overview" id="modal-project-overview"></p>
+          <div class="modal-highlights-grid">
+            <div class="modal-box">
+              <span class="modal-box-label">Architecture &amp; Engineering Highlights</span>
+              <ul class="modal-list" id="modal-project-highlights"></ul>
+            </div>
+            <div class="modal-box">
+              <span class="modal-box-label">Verification &amp; Performance Metrics</span>
+              <ul class="modal-list" id="modal-project-metrics"></ul>
+            </div>
+          </div>
+          <div class="modal-stack-row" id="modal-project-stack"></div>
+        </div>
+      </div>
+    </div>
     
     <script src="script.js"></script>
   </body>
