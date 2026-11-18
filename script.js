@@ -373,12 +373,49 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ===== LOGIKA NAVIGASI KEYBOARD UNTUK DESKTOP =====
-  window.addEventListener('keydown', (e) => {
+  window.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    const isInput = tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable;
+
+    if (e.key === "Escape") {
+      const skipBtn = document.getElementById("skip-loader-btn");
+      const loader = document.getElementById("loader-wrapper");
+      if (loader && !loader.classList.contains("hidden") && skipBtn) {
+        skipBtn.click();
+        return;
+      }
+      const modal = document.getElementById("project-modal");
+      if (modal && modal.classList.contains("is-open")) {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        return;
+      }
+    }
+
+    if (isInput || e.metaKey || e.ctrlKey || e.altKey) return;
     if (isTransitioning) return;
-    if (e.key === 'ArrowRight') {
+
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
       goToPage(currentPageIndex + 1);
-    } else if (e.key === 'ArrowLeft') {
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
       goToPage(currentPageIndex - 1);
+    } else if (e.key === "1") {
+      goToPage(0);
+    } else if (e.key === "2") {
+      goToPage(1);
+    } else if (e.key === "3") {
+      goToPage(2);
+    } else if (e.key === "4") {
+      goToPage(3);
+    } else if (e.key === "Home") {
+      goToPage(0);
+    } else if (e.key === "End") {
+      goToPage(totalPages - 1);
+    } else if (e.key.toLowerCase() === "t") {
+      const themeBtn = document.getElementById("theme-toggle-btn");
+      if (themeBtn) themeBtn.click();
     }
   });
 

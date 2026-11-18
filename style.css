@@ -772,6 +772,25 @@ body.on-page-3 .slider-container {
   transform: translateY(-50%);
   box-shadow: 0 0 10px var(--accent-primary-soft);
 }
+.slider-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+.slider-shortcuts kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
 
 /* ==================================================================== */
 /* ===== LOADING SCREEN (THE UNFOLDING LINE — FAST & ACCESSIBLE) ===== */
