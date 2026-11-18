@@ -127,23 +127,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const slider = document.querySelector(".slider");
   const handle = document.querySelector(".slider-handle");
   const sliderLabel = document.querySelector(".slider-label");
-  const navLinks = document.querySelectorAll(".navbar a, .logo, .cta-link");
+  const sliderDots = document.querySelectorAll(".slider-dot");
+  const headerNavLinks = document.querySelectorAll(".site-nav-link");
+  const routeAnnouncer = document.getElementById("route-announcer");
   const teaserTextEl = document.querySelector(".teaser-text");
-  let teaserSpans = []; // Siapkan array untuk menyimpan span huruf
+  let teaserSpans = [];
 
   if (teaserTextEl) {
-    const text = teaserTextEl.textContent;
-    teaserTextEl.innerHTML = ""; // Kosongkan
+    const text = teaserTextEl.textContent || "";
+    teaserTextEl.textContent = "";
     text.split("").forEach((char) => {
       const span = document.createElement("span");
-      span.innerHTML = char === " " ? "&nbsp;" : char;
+      span.textContent = char === " " ? "\u00A0" : char;
       teaserTextEl.appendChild(span);
-      teaserSpans.push(span); // Masukkan span ke array
+      teaserSpans.push(span);
     });
   }
 
   const totalPages = 4;
-  const pageTitles = ["SLIDE TO EXPLORE", "ABOUT", "PORTFOLIO", "CONTACT"];
+  const pageTitles = [
+    "01 // SLIDE TO EXPLORE",
+    "02 // ABOUT & ARSENAL",
+    "03 // FEATURED WORK",
+    "04 // INITIATE CONTACT",
+  ];
   let currentPageIndex = 0;
   let isTransitioning = false;
 
@@ -151,9 +158,40 @@ document.addEventListener("DOMContentLoaded", () => {
     velocityX = 0,
     restingX = 0;
   let isDragging = false,
-    dragStartX = 0;
-  const springStiffness = 0.08,
-    friction = 0.85;
+    dragStartX = 0,
+    dragMoved = false;
+  let rafId = null;
+  const springStiffness = 0.09,
+    friction = 0.82;
+
+  function syncNavIndicators(activeIndex) {
+    headerNavLinks.forEach((link, idx) => {
+      const isMatch = idx === activeIndex;
+      link.classList.toggle("is-active", isMatch);
+      if (isMatch) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+    sliderDots.forEach((dot, idx) => {
+      const isMatch = idx === activeIndex;
+      dot.classList.toggle("is-active", isMatch);
+      dot.setAttribute("aria-selected", isMatch ? "true" : "false");
+    });
+    if (sliderLabel) {
+      sliderLabel.textContent = pageTitles[activeIndex] || pageTitles[0];
+    }
+    if (routeAnnouncer) {
+      routeAnnouncer.textContent = `Active section: ${pageTitles[activeIndex]}`;
+    }
+  }
+
+  function wakeSliderLoop() {
+    if (rafId === null) {
+      rafId = requestAnimationFrame(animateSlider);
+    }
+  }
 
   // ===== FUNGSI ANIMASI HURUF BARU =====
   const charAnimationDelay = 30; // Jeda antar huruf (dalam milidetik)
@@ -188,27 +226,25 @@ document.addEventListener("DOMContentLoaded", () => {
     pages[currentPageIndex].classList.remove("active");
     document.body.classList.remove("is-visible");
 
-    const sliderWidth = slider.offsetWidth,
-      handleWidth = handle.offsetWidth;
-    restingX = (targetIndex / (totalPages - 1)) * (sliderWidth - handleWidth);
+    const sliderWidth = slider ? slider.offsetWidth : 220;
+    const handleWidth = handle ? handle.offsetWidth : 48;
+    restingX = (targetIndex / (totalPages - 1)) * Math.max(1, sliderWidth - handleWidth);
+    syncNavIndicators(targetIndex);
+    wakeSliderLoop();
 
     setTimeout(() => {
       pageContainer.style.transition =
-        "transform 1.3s cubic-bezier(0.7, 0, 0.3, 1)";
+        "transform 0.95s cubic-bezier(0.22, 1, 0.36, 1)";
       pageContainer.style.transform = `translateX(${-targetIndex * 100}vw)`;
 
       setTimeout(() => {
         currentPageIndex = targetIndex;
-        
-        // Logika animasi masuk
-        if (currentPageIndex === 2) { // Jika kita tiba di halaman Bridge (Portfolio)
+
+        if (currentPageIndex === 2) {
           animateCharsIn();
         }
         pages[currentPageIndex].classList.add("active");
-        
-        if (currentPageIndex === 0) {
-          document.body.classList.add("is-visible");
-        }
+        document.body.classList.add("is-visible");
 
         for (let i = 0; i < totalPages; i++) {
           document.body.classList.remove(`on-page-${i}`);
@@ -216,48 +252,99 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.classList.add(`on-page-${currentPageIndex}`);
 
         isTransitioning = false;
-      }, 1300);
-    }, 500);
+      }, 960);
+    }, 120);
   }
 
   pages[0].classList.add("active");
   document.body.classList.add("is-visible");
   document.body.classList.add("on-page-0");
+  syncNavIndicators(0);
 
-  // --- LOGIKA SLIDER DESKTOP ---
-  slider.addEventListener("mousedown", (e) => {
-    isDragging = true;
-    dragStartX = e.clientX - handleX;
-    pageContainer.style.transition = "none";
-  });
+  // --- LOGIKA SLIDER DESKTOP (DRAG + CLICK TRACK) ---
+  if (slider && handle) {
+    slider.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      dragMoved = false;
+      dragStartX = e.clientX - handleX;
+      pageContainer.style.transition = "none";
+      wakeSliderLoop();
+    });
+
+    slider.addEventListener("click", (e) => {
+      if (dragMoved) return;
+      const rect = slider.getBoundingClientRect();
+      const clickRatio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const targetPage = Math.round(clickRatio * (totalPages - 1));
+      goToPage(targetPage);
+    });
+  }
 
   window.addEventListener("mouseup", () => {
     if (!isDragging) return;
     isDragging = false;
     pageContainer.style.transform = `translateX(${-currentPageIndex * 100}vw)`;
-    const progress = handleX / (slider.offsetWidth - handle.offsetWidth);
+    const maxOffset = Math.max(1, slider.offsetWidth - handle.offsetWidth);
+    const progress = handleX / maxOffset;
     const closestPage = Math.round(progress * (totalPages - 1));
     goToPage(closestPage);
+    wakeSliderLoop();
   });
 
   window.addEventListener("mousemove", (e) => {
-    if (isDragging) {
+    if (isDragging && slider && handle) {
+      dragMoved = true;
       const targetX = e.clientX - dragStartX;
       handleX = Math.max(
         0,
         Math.min(targetX, slider.offsetWidth - handle.offsetWidth)
       );
+      wakeSliderLoop();
     }
   });
 
-  // --- LOGIKA NAVIGASI LINK ---
-  navLinks.forEach((link) => {
-    link.addEventListener("click", (e) => {
+  // --- LOGIKA NAVIGASI LINK & DOTS (DELEGATED) ---
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-target]");
+    if (!trigger) return;
+    const targetIndex = parseInt(trigger.getAttribute("data-target"), 10);
+    if (!Number.isNaN(targetIndex)) {
       e.preventDefault();
-      const targetIndex = parseInt(link.dataset.target, 10);
       goToPage(targetIndex);
-    });
+    }
   });
+
+  // --- SMART WHEEL / TRACKPAD NAVIGATION ---
+  let lastWheelTime = 0;
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      const now = Date.now();
+      if (isTransitioning || now - lastWheelTime < 850) return;
+      const modalOpen = document.getElementById("project-modal")?.classList.contains("is-open");
+      if (modalOpen) return;
+
+      // Respect inner scrollable containers if they can still scroll vertically
+      const scrollable = e.target.closest(".scrollable-panel");
+      if (scrollable && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
+        const canScrollDown =
+          e.deltaY > 0 &&
+          scrollable.scrollTop + scrollable.clientHeight < scrollable.scrollHeight - 4;
+        const canScrollUp = e.deltaY < 0 && scrollable.scrollTop > 4;
+        if (canScrollDown || canScrollUp) return;
+      }
+
+      const primaryDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(primaryDelta) < 28) return;
+      lastWheelTime = now;
+      if (primaryDelta > 0) {
+        goToPage(currentPageIndex + 1);
+      } else {
+        goToPage(currentPageIndex - 1);
+      }
+    },
+    { passive: true }
+  );
 
   // --- EFEK PARALLAX DI HALAMAN ABOUT ---
   const aboutPage = document.querySelector("#about-page");
@@ -322,20 +409,38 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // --- ANIMASI SLIDER ---
+  // --- ANIMASI SLIDER (SLEEP-AT-REST PHYSICS ENGINE) ---
   function animateSlider() {
+    if (!slider || !handle) {
+      rafId = null;
+      return;
+    }
     if (!isDragging) {
       const force = (restingX - handleX) * springStiffness;
       velocityX = (velocityX + force) * friction;
       handleX += velocityX;
     }
-    handle.style.transform = `translateX(${handleX}px) translateY(-50%)`;
-    const progress = handleX / (slider.offsetWidth - handle.offsetWidth);
+    handle.style.transform = `translateX(${handleX.toFixed(2)}px) translateY(-50%)`;
+    const maxOffset = Math.max(1, slider.offsetWidth - handle.offsetWidth);
+    const progress = handleX / maxOffset;
     if (isFinite(progress)) {
-      const closestPage = Math.round(progress * (totalPages - 1));
+      const closestPage = Math.max(0, Math.min(totalPages - 1, Math.round(progress * (totalPages - 1))));
       if (sliderLabel) sliderLabel.textContent = pageTitles[closestPage];
     }
-    requestAnimationFrame(animateSlider);
+
+    const isSettled =
+      !isDragging &&
+      Math.abs(restingX - handleX) < 0.05 &&
+      Math.abs(velocityX) < 0.01;
+
+    if (isSettled) {
+      handleX = restingX;
+      velocityX = 0;
+      handle.style.transform = `translateX(${handleX.toFixed(2)}px) translateY(-50%)`;
+      rafId = null;
+      return;
+    }
+    rafId = requestAnimationFrame(animateSlider);
   }
-  animateSlider();
+  wakeSliderLoop();
 });
