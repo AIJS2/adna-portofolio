@@ -598,6 +598,45 @@ body.is-visible .brand-block {
   color: var(--text-primary);
   font-weight: 600;
 }
+.arsenal-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+.arsenal-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.arsenal-domain {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+.arsenal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.arsenal-tags span {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--bg-pill);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
 .profile-right {
   flex: 0 0 auto;
   display: flex;
