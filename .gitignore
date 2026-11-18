@@ -1,0 +1,21 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build, dependencies & logs
+node_modules/
+dist/
+.next/
+.vercel/
+*.log
+*.tmp
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
