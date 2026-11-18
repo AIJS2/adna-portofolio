@@ -261,6 +261,26 @@ document.addEventListener("DOMContentLoaded", () => {
   document.body.classList.add("on-page-0");
   syncNavIndicators(0);
 
+  // Live WIB / UTC+7 Clock Readout on Hero
+  const clockEl = document.getElementById("local-time-readout");
+  function updateLocalClock() {
+    if (!clockEl) return;
+    try {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("en-GB", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      });
+      clockEl.textContent = `WIB ${timeStr} · UTC+7`;
+    } catch {
+      clockEl.textContent = "WIB · UTC+7";
+    }
+  }
+  updateLocalClock();
+  setInterval(updateLocalClock, 1000);
+
   // --- LOGIKA SLIDER DESKTOP (DRAG + CLICK TRACK) ---
   if (slider && handle) {
     slider.addEventListener("mousedown", (e) => {
