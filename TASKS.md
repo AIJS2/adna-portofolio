@@ -33,7 +33,7 @@
 - [x] **Task 12:** Add an interactive Engineering & Design Metrics Strip on Section 01 highlighting core capabilities (`Full-Stack Architecture`, `Real-Time Telemetry`, `370+ Automated Tests`, `Zero-Slop UI Systems`)
 - [x] **Task 13:** Overhaul Section 02 (`About Page`) layout, typography, and 3D tilt portrait framing — style the layered architectural accent frame, add an interactive role badge (`Full-Stack Engineer & Creative Technologist`), and bound 3D tilt transforms smoothly
 - [x] **Task 14:** Add a Categorized Technical Arsenal Bento Grid to Section 02 (`Frontend & UI`: React 19, TypeScript 5.7, Tailwind CSS v4, Vite 7, HTML5/CSS3; `Backend & Data`: Python, FastAPI, Redis, SQLite/Prisma, REST/SignalR; `Security & Quality`: OWASP Hardening, Vitest, Python Unittest, Docker, GitHub Actions CI)
-- [ ] **Task 15:** Add an Engineering Pillars & Focus Highlights strip to Section 02 with interactive capability cards (`Mission-Critical Dashboards`, `Interactive Web Experiences`, `Security-First Engineering`)
+- [x] **Task 15:** Add an Engineering Pillars & Focus Highlights strip to Section 02 with interactive capability cards (`Mission-Critical Dashboards`, `Interactive Web Experiences`, `Security-First Engineering`)
 
 ---
 

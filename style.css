@@ -637,6 +637,41 @@ body.is-visible .brand-block {
   font-weight: 500;
   color: var(--text-primary);
 }
+.pillars-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.pillar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+.pillar-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-telemetry);
+  padding-top: 2px;
+}
+.pillar-item strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+.pillar-item p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
 .profile-right {
   flex: 0 0 auto;
   display: flex;
