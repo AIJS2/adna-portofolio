@@ -618,6 +618,79 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // --- CONTACT COMPOSER & COPY EMAIL (WITH HONEYPOT + SANITIZATION) ---
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  const composerFeedback = document.getElementById("composer-feedback");
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", async () => {
+      const email = copyEmailBtn.getAttribute("data-email") || "aiziznor@gmail.com";
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        }
+        copyEmailBtn.textContent = "Copied ✓";
+        if (composerFeedback) composerFeedback.textContent = "Email copied to clipboard.";
+        setTimeout(() => {
+          copyEmailBtn.textContent = "Copy Email";
+        }, 2200);
+      } catch {
+        copyEmailBtn.textContent = email;
+      }
+    });
+  }
+
+  let selectedScope = "Full-Stack Engineering";
+  const scopePills = document.querySelectorAll(".scope-pill");
+  scopePills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      selectedScope = pill.getAttribute("data-scope") || "Full-Stack Engineering";
+      scopePills.forEach((p) => p.classList.toggle("is-selected", p === pill));
+    });
+  });
+
+  function sanitizePlainText(input, maxLen) {
+    return String(input || "")
+      .replace(/[<>]/g, "")
+      .replace(/[\u0000-\u001F\u007F]/g, " ")
+      .trim()
+      .slice(0, maxLen);
+  }
+
+  const composerForm = document.getElementById("contact-composer-form");
+  if (composerForm) {
+    composerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const hp = document.getElementById("website-hp");
+      if (hp && hp.value) {
+        return; // Honeypot triggered
+      }
+      const rawName = document.getElementById("inq-name")?.value || "";
+      const rawEmail = document.getElementById("inq-email")?.value || "";
+      const rawMsg = document.getElementById("inq-message")?.value || "";
+
+      const cleanName = sanitizePlainText(rawName, 80);
+      const cleanEmail = sanitizePlainText(rawEmail, 120);
+      const cleanMsg = sanitizePlainText(rawMsg, 1000);
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!cleanName || !emailRegex.test(cleanEmail) || !cleanMsg) {
+        if (composerFeedback) {
+          composerFeedback.textContent = "Please provide a valid name, email, and brief.";
+        }
+        return;
+      }
+
+      const subject = encodeURIComponent(`[ADNA. Inquiry · ${selectedScope}] from ${cleanName}`);
+      const body = encodeURIComponent(
+        `Hi Aziz,\n\nName: ${cleanName}\nEmail: ${cleanEmail}\nScope: ${selectedScope}\n\nBrief:\n${cleanMsg}\n`
+      );
+      if (composerFeedback) {
+        composerFeedback.textContent = "Opening mail client...";
+      }
+      window.location.href = `mailto:aiziznor@gmail.com?subject=${subject}&body=${body}`;
+    });
+  }
+
   // --- ANIMASI SLIDER (SLEEP-AT-REST PHYSICS ENGINE) ---
   function animateSlider() {
     if (!slider || !handle) {
