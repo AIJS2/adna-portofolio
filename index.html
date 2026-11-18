@@ -10,11 +10,11 @@
     <!-- ====================================================== -->
     <!-- ===== KODE FAVICON LENGKAP DIMASUKKAN DI SINI ===== -->
     <!-- ====================================================== -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/images/android-chrome-512x512.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="icon" href="/images/favicon.ico"> 
     <link rel="manifest" href="/images/site.webmanifest">
     <!-- ====================================================== -->
@@ -29,22 +29,16 @@
       content="Exploring the creative and technical journey of Adna."
     />
     <!-- TODO: Update with a real image URL -->
-    <meta property="og:image" content="https://i.imgur.com/0Srwqcl.jpeg" />
+    <meta property="og:image" content="https://i.imgur.com/kfhFBH5.png" />
 
     <!-- Stylesheets and Fonts -->
     <link rel="stylesheet" href="style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@500&family=Poppins:wght@400;600&family=Source+Code+Pro:wght@400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    
-    <!-- Font Awesome Icons -->
-    <script
-      src="https://kit.fontawesome.com/0052d9b045.js"
-      crossorigin="anonymous"
-    ></script>
   </head>
   <body>
     <!-- ===== LOADING SCREEN ===== -->
@@ -150,14 +144,24 @@
         <div class="socials-container">
           <p>Go ahead, do your digital detective thing</p>
           <div class="social-icons">
-            <a href="https://www.instagram.com/meazsiz/" target="_blank" aria-label="Instagram">
-              <i class="fa-brands fa-instagram"></i>
+            <a href="https://www.instagram.com/meazsiz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
             </a>
-            <a href="https://x.com/micromanager_1" target="_blank" aria-label="X/Twitter">
-              <i class="fa-brands fa-x-twitter"></i>
+            <a href="https://x.com/micromanager_1" target="_blank" rel="noopener noreferrer" aria-label="X/Twitter">
+              <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+              </svg>
             </a>
-            <a href="https://www.linkedin.com/in/abdulazizadnan/" target="_blank" aria-label="LinkedIn">
-              <i class="fa-brands fa-linkedin-in"></i>
+            <a href="https://www.linkedin.com/in/abdulazizadnan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
             </a>
           </div>
         </div>
@@ -174,10 +178,14 @@
     </div>
 
     <!-- ===== SWIPE HINT ANIMASI (KHUSUS MOBILE) ===== -->
-    <div class="animated-swipe-hint">
-      <i class="fa-solid fa-chevron-left"></i>
+    <div class="animated-swipe-hint" aria-hidden="true">
+      <svg class="swipe-chevron swipe-chevron-left" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
       <span>SWIPE</span>
-      <i class="fa-solid fa-chevron-right"></i>
+      <svg class="swipe-chevron swipe-chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
     </div>
     
     <script src="script.js"></script>
