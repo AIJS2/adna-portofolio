@@ -1,1 +1,25 @@
-{"name":"","short_name":"","icons":[{"src":"/android-chrome-192x192.png","sizes":"192x192","type":"image/png"},{"src":"/android-chrome-512x512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#ffffff","background_color":"#ffffff","display":"standalone"}
+{
+  "name": "ADNA. — Abdul Aziz Adnan | Full-Stack Engineer & Creative Technologist",
+  "short_name": "ADNA.",
+  "description": "Engineering portfolio of Abdul Aziz Adnan (Adna) featuring real-time F1 telemetry dashboards, full-stack systems, and interactive web architecture.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#090b10",
+  "background_color": "#faf7f2",
+  "categories": ["portfolio", "developer", "technology", "design"],
+  "icons": [
+    {
+      "src": "/images/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

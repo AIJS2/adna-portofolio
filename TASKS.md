@@ -12,7 +12,7 @@
 - [x] **Task 01:** Clean up workspace-specific IDE bloat (`.vscode/settings.json`), create a comprehensive `.gitignore`, and normalize repository file hygiene
 - [x] **Task 02:** Audit and remove dead/orphan DOM & CSS rules (`.color-block` unstyled stub, obsolete TODO comments, redundant font imports) and establish a CSS Custom Property design token system (`--bg-primary`, `--bg-surface`, `--text-primary`, `--accent-primary`, `--accent-telemetry`, border/shadow tokens)
 - [x] **Task 03:** Replace render-blocking third-party FontAwesome Kit script (`kit.fontawesome.com/0052d9b045.js`) with zero-dependency inline SVG iconography and accessible icon components
-- [ ] **Task 04:** Upgrade `images/site.webmanifest` PWA manifest metadata (`name`, `short_name`, `description`, `start_url`, `theme_color`, `background_color`) and optimize image attributes (`width`, `height`, `decoding="async"`, `fetchpriority`) for zero Cumulative Layout Shift (CLS)
+- [x] **Task 04:** Upgrade `images/site.webmanifest` PWA manifest metadata (`name`, `short_name`, `description`, `start_url`, `theme_color`, `background_color`) and optimize image attributes (`width`, `height`, `decoding="async"`, `fetchpriority`) for zero Cumulative Layout Shift (CLS)
 
 ---
 
