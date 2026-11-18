@@ -266,28 +266,133 @@
         </div>
       </section>
 
-      <!-- PAGE 3: BRIDGE -->
-      <section class="page" id="bridge-page">
-        <div class="bridge-content">
-          <p class="teaser-text">My best work is yet to come.</p>
-          <a href="#contact" class="cta-link" data-target="3">
-            Let's build it together
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12 5V19M12 19L18 13M12 19L6 13"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </a>
+      <!-- PAGE 3: FEATURED PORTFOLIO SHOWCASE -->
+      <section class="page portfolio-showcase-page scrollable-panel" id="bridge-page" aria-label="03 Featured Work">
+        <div class="showcase-shell">
+          <div class="showcase-header">
+            <div>
+              <span class="section-kicker">03 // SELECTED ENGINEERING &amp; DESIGN WORKS</span>
+              <h2 class="showcase-title">Featured Systems &amp; Case Studies</h2>
+              <p class="teaser-text">Engineered for precision, speed, and visual clarity.</p>
+            </div>
+            <div class="showcase-filters" role="tablist" aria-label="Filter projects by category">
+              <button type="button" class="filter-pill is-active" data-filter="all" aria-selected="true">All Works (04)</button>
+              <button type="button" class="filter-pill" data-filter="telemetry" aria-selected="false">Full-Stack &amp; Telemetry</button>
+              <button type="button" class="filter-pill" data-filter="interactive" aria-selected="false">Interactive Web</button>
+              <button type="button" class="filter-pill" data-filter="security" aria-selected="false">Security &amp; Systems</button>
+            </div>
+          </div>
+
+          <div class="projects-bento-grid" id="projects-grid">
+            <!-- FLAGSHIP PROJECT 01: F1 PIT WALL TELEMETRY -->
+            <article class="project-card project-card-flagship" data-category="telemetry" data-project-id="f1-telemetry">
+              <div class="project-accent-bar accent-f1" aria-hidden="true"></div>
+              <div class="project-top-meta">
+                <span class="project-badge badge-flagship">FLAGSHIP CASE STUDY // 01</span>
+                <span class="project-status-tag">FastAPI · React 19 · TypeScript 5.7</span>
+              </div>
+              <div class="project-flagship-body">
+                <div class="project-flagship-copy">
+                  <h3 class="project-name">F1 Pit Wall · Full-Stack Telemetry &amp; Championship Intelligence</h3>
+                  <p class="project-summary">
+                    Mission-control motorsport analytics platform engineered with FastAPI, React 19.1, TypeScript 5.7, Tailwind CSS v4, and Redis.
+                    Integrates FastF1 &amp; OpenF1 timing feeds with an official F1 TV-style Live Timing Tower, 60fps Ghost Race lap replay,
+                    lap-by-lap Speed/Throttle/Delta telemetry traces, and a mathematical World Championship clinch simulator.
+                  </p>
+                  <div class="project-metrics-row">
+                    <div class="proj-stat">
+                      <span class="stat-num">374</span>
+                      <span class="stat-lbl">Unit &amp; UI Tests</span>
+                    </div>
+                    <div class="proj-stat">
+                      <span class="stat-num">15+</span>
+                      <span class="stat-lbl">Telemetry Views</span>
+                    </div>
+                    <div class="proj-stat">
+                      <span class="stat-num">60fps</span>
+                      <span class="stat-lbl">Ghost Lap Replay</span>
+                    </div>
+                    <div class="proj-stat">
+                      <span class="stat-num">2-Tier</span>
+                      <span class="stat-lbl">Redis + Atomic Cache</span>
+                    </div>
+                  </div>
+                  <div class="project-stack-pills">
+                    <span>FastAPI</span>
+                    <span>React 19</span>
+                    <span>TypeScript 5.7</span>
+                    <span>Tailwind v4</span>
+                    <span>FastF1 / OpenF1</span>
+                    <span>Redis</span>
+                    <span>Docker</span>
+                  </div>
+                  <div class="project-actions">
+                    <button type="button" class="btn-case-study" data-open-project="f1-telemetry">
+                      Inspect Architecture &amp; Telemetry
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Live Telemetry HUD Preview Widget -->
+                <div class="telemetry-hud-preview" aria-label="F1 Pit Wall Telemetry HUD Preview">
+                  <div class="hud-header">
+                    <span class="hud-live-dot"></span>
+                    <span class="hud-title">FIA TIMING TOWER // TELEMETRY TRACE</span>
+                    <span class="hud-lap">LAP 54/57</span>
+                  </div>
+                  <div class="hud-driver-rows">
+                    <div class="hud-row hud-row-p1">
+                      <span class="hud-pos">P1</span>
+                      <span class="hud-code">VER</span>
+                      <span class="hud-tire tire-h">H</span>
+                      <span class="hud-lap-time">1:29.412</span>
+                      <span class="hud-gap">LEADER</span>
+                    </div>
+                    <div class="hud-row">
+                      <span class="hud-pos">P2</span>
+                      <span class="hud-code">NOR</span>
+                      <span class="hud-tire tire-m">M</span>
+                      <span class="hud-lap-time">1:29.108</span>
+                      <span class="hud-gap hud-purple">-0.304s</span>
+                    </div>
+                    <div class="hud-row">
+                      <span class="hud-pos">P3</span>
+                      <span class="hud-code">LEC</span>
+                      <span class="hud-tire tire-h">H</span>
+                      <span class="hud-lap-time">1:29.644</span>
+                      <span class="hud-gap">+2.118s</span>
+                    </div>
+                  </div>
+                  <div class="hud-trace-bars" aria-hidden="true">
+                    <div class="trace-row">
+                      <span class="trace-label">SPD</span>
+                      <div class="trace-bar"><div class="trace-fill fill-cyan" style="width: 94%"></div></div>
+                      <span class="trace-val">334 km/h</span>
+                    </div>
+                    <div class="trace-row">
+                      <span class="trace-label">THR</span>
+                      <div class="trace-bar"><div class="trace-fill fill-emerald" style="width: 100%"></div></div>
+                      <span class="trace-val">100%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="showcase-footer-bar">
+            <a href="#contact" class="cta-link" data-target="3">
+              Have a high-impact system to build? Let's collaborate
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
         </div>
       </section>
 
