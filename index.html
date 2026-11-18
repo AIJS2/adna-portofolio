@@ -51,19 +51,66 @@
       </button>
     </div>
 
+    <!-- ===== PERSISTENT GLASSMORPHIC HEADER (ALL SECTIONS & MOBILE) ===== -->
+    <header class="site-header" role="banner">
+      <a href="#home" class="site-brand" data-target="0" aria-label="ADNA Home">
+        <span class="site-brand-dot" aria-hidden="true"></span>
+        <span>ADNA<span class="accent-dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary portfolio sections">
+        <a href="#home" class="site-nav-link is-active" data-target="0" aria-current="page">
+          <span class="nav-index">01</span> Home
+        </a>
+        <a href="#about" class="site-nav-link" data-target="1">
+          <span class="nav-index">02</span> About
+        </a>
+        <a href="#portfolio" class="site-nav-link" data-target="2">
+          <span class="nav-index">03</span> Work
+        </a>
+        <a href="#contact" class="site-nav-link" data-target="3">
+          <span class="nav-index">04</span> Contact
+        </a>
+      </nav>
+
+      <div class="site-header-actions">
+        <a href="mailto:aiziznor@gmail.com" class="header-email-pill" title="Send email to aiziznor@gmail.com">
+          <span class="status-led" aria-hidden="true"></span>
+          <span class="email-text">aiziznor@gmail.com</span>
+        </a>
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="theme-toggle-btn"
+          aria-label="Toggle dark and light theme"
+          title="Switch theme (Shortcut: T)"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Screen-reader live section announcer -->
+    <div id="route-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
     <!-- ===== MAIN WEBSITE CONTAINER ===== -->
     <main class="page-container">
       <!-- PAGE 1: HERO -->
-      <section class="page hero-page">
-        <header class="navbar">
-          <nav>
-            <a href="#about" data-target="1">About</a> /
-            <a href="#portfolio" data-target="2">Portfolio</a> /
-            <a href="#contact" data-target="3">Contact me</a>
-          </nav>
-          <div class="email">aiziznor@gmail.com</div>
-        </header>
-        <div class="vertical-wrapper">
+      <section class="page hero-page" id="home-page" aria-label="01 Home">
+        <div class="vertical-wrapper" aria-hidden="true">
           <div class="vertical-text">© 2026</div>
         </div>
         <section class="hero">
