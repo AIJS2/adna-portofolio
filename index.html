@@ -228,10 +228,18 @@
       </section>
     </main>
 
-    <!-- ===== SLIDER UI ===== -->
-    <div class="slider-container">
-      <p class="slider-label">SLIDE TO EXPLORE</p>
-      <div class="slider">
+    <!-- ===== SLIDER UI & PAGINATION DOTS ===== -->
+    <div class="slider-container" role="region" aria-label="Section progress control">
+      <div class="slider-top-row">
+        <p class="slider-label">01 // SLIDE TO EXPLORE</p>
+        <div class="slider-dots" role="tablist" aria-label="Jump to section">
+          <button type="button" class="slider-dot is-active" data-target="0" aria-label="Section 01 Home" aria-selected="true"></button>
+          <button type="button" class="slider-dot" data-target="1" aria-label="Section 02 About" aria-selected="false"></button>
+          <button type="button" class="slider-dot" data-target="2" aria-label="Section 03 Portfolio Work" aria-selected="false"></button>
+          <button type="button" class="slider-dot" data-target="3" aria-label="Section 04 Contact" aria-selected="false"></button>
+        </div>
+      </div>
+      <div class="slider" title="Drag or click to switch sections">
         <div class="slider-track"></div>
         <div class="slider-handle"></div>
       </div>

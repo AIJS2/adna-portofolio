@@ -681,17 +681,24 @@ body.is-visible .brand-block {
 }
 
 /* ================================== */
-/*     SLIDER UI                      */
+/*     SLIDER UI & PAGINATION DOTS    */
 /* ================================== */
 .slider-container {
   position: fixed;
-  bottom: 50px;
-  left: 80px;
-  z-index: 10;
+  bottom: 32px;
+  left: 60px;
+  z-index: 90;
   opacity: 0;
   visibility: hidden;
   transform: translateY(20px);
   transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s;
+  background: var(--bg-elevated);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  padding: 12px 18px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
 }
 body.on-page-0 .slider-container,
 body.on-page-1 .slider-container,
@@ -701,34 +708,69 @@ body.on-page-3 .slider-container {
   visibility: visible;
   transform: translateY(0);
 }
+.slider-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
 .slider-label {
+  font-family: var(--font-mono);
   font-size: 10px;
-  color: #aaa;
-  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin: 0;
+}
+.slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.slider-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.slider-dot:hover {
+  background: var(--accent-primary);
+}
+.slider-dot.is-active {
+  width: 20px;
+  background: var(--accent-primary);
 }
 .slider {
   position: relative;
-  width: 200px;
-  height: 10px;
+  width: 220px;
+  height: 12px;
   display: flex;
   align-items: center;
+  cursor: pointer;
 }
 .slider-track {
   position: absolute;
   width: 100%;
-  height: 2px;
-  background-color: #ddd;
+  height: 3px;
+  border-radius: 999px;
+  background-color: var(--border-strong);
 }
 .slider-handle {
   position: absolute;
   left: 0;
   top: 50%;
-  width: 40px;
-  height: 2px;
-  background-color: #000;
+  width: 48px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--accent-primary);
   transform: translateY(-50%);
+  box-shadow: 0 0 10px var(--accent-primary-soft);
 }
 
 /* ==================================================================== */
