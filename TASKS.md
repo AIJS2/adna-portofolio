@@ -43,7 +43,7 @@
 - [x] **Task 17:** Add Flagship Case Study #1 — **F1 Pit Wall: Full-Stack Telemetry & Championship Intelligence Platform** (FastAPI, React 19, TypeScript 5.7, Tailwind v4, Redis, FastF1/OpenF1, SignalR Live Timing Tower, 60fps Ghost Race Duel, Championship Simulator, 374 automated tests) with live telemetry preview visualization
 - [x] **Task 18:** Add Featured Case Studies #2, #3, and #4 — **ADNA. Kinetic Editorial Portfolio Engine (`adnaiz.site`)**, **Automated Security Hardening & Chaos Verification Suite**, and **Geospatial Circuit Vector & Sector Telemetry Engine** with tech-stack badges and measurable engineering outcomes
 - [x] **Task 19:** Build an accessible **Interactive Case Study Deep-Dive Modal (`#project-modal`)** displaying architecture highlights, key technical challenges solved, verification metrics, and stack breakdowns for each portfolio project
-- [ ] **Task 20:** Implement smart internal vertical scrolling and responsive layout adaptation for Section 02 (`About`) and Section 03 (`Portfolio`) across Desktop, Tablet (`1024px`), and Mobile (`768px` / `480px`) viewports
+- [x] **Task 20:** Implement smart internal vertical scrolling and responsive layout adaptation for Section 02 (`About`) and Section 03 (`Portfolio`) across Desktop, Tablet (`1024px`), and Mobile (`768px` / `480px`) viewports
 
 ---
 
