@@ -562,7 +562,7 @@ body.on-page-3 .slider-container {
 }
 
 /* ==================================================================== */
-/* ===== LOADING SCREEN (THE UNFOLDING LINE) ===== */
+/* ===== LOADING SCREEN (THE UNFOLDING LINE — FAST & ACCESSIBLE) ===== */
 /* ==================================================================== */
 #loader-wrapper {
   position: fixed;
@@ -572,39 +572,87 @@ body.on-page-3 .slider-container {
   height: 100%;
   z-index: 9999;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #fff;
-  transition: opacity 0.8s ease;
+  background-color: var(--bg-primary);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .unfolding-line {
   width: 1px;
   height: 100%;
-  background-color: #fff;
-  transition: width 1.2s cubic-bezier(0.83, 0, 0.17, 1);
+  background-color: var(--bg-primary);
+  transition: width 0.65s cubic-bezier(0.83, 0, 0.17, 1);
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 16px;
 }
 .unfolding-line.is-unfolded {
   width: 100%;
 }
+.loader-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.unfolding-line.is-unfolded .loader-kicker {
+  opacity: 1;
+  transform: translateY(0);
+}
 .loader-text {
   display: flex;
-  font-family: "Playfair Display", serif;
-  font-size: 10rem;
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 11vw, 9rem);
   font-weight: 500;
-  color: #111;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 .loader-text .char {
   display: inline-block;
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  transform: translateY(18px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 .loader-text .char.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+.skip-loader-btn {
+  position: absolute;
+  bottom: 36px;
+  right: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.skip-loader-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+.skip-loader-btn .skip-key {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-pill);
+  font-size: 10px;
 }
 #loader-wrapper.is-exiting {
   opacity: 0;
@@ -612,6 +660,7 @@ body.on-page-3 .slider-container {
 #loader-wrapper.hidden {
   visibility: hidden;
   pointer-events: none;
+  display: none;
 }
 
 /* ===== KODE BARU: ANIMASI UNTUK HALAMAN ABOUT DI MOBILE ===== */

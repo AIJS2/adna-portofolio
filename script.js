@@ -1,10 +1,44 @@
 // =======================================================
-// ===== BAGIAN 1: LOGIKA LOADING SCREEN (TETAP SAMA) =====
+// ===== BAGIAN 1: LOGIKA LOADING SCREEN (FAST & ACCESSIBLE) =====
 // =======================================================
-window.addEventListener("load", function () {
-  // ... (kode loading screen kamu tidak berubah) ...
+(function initLoader() {
   const loaderWrapper = document.getElementById("loader-wrapper");
   const line = document.querySelector(".unfolding-line");
+  const skipBtn = document.getElementById("skip-loader-btn");
+  if (!loaderWrapper) return;
+
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let hasSeenIntro = false;
+  try {
+    hasSeenIntro = sessionStorage.getItem("adna_intro_seen") === "1";
+  } catch {
+    hasSeenIntro = false;
+  }
+
+  const timers = [];
+  function dismissLoader(immediate) {
+    timers.forEach((id) => clearTimeout(id));
+    try {
+      sessionStorage.setItem("adna_intro_seen", "1");
+    } catch {
+      // Ignore storage restriction
+    }
+    if (immediate) {
+      loaderWrapper.classList.add("is-exiting", "hidden");
+      return;
+    }
+    loaderWrapper.classList.add("is-exiting");
+    setTimeout(() => {
+      loaderWrapper.classList.add("hidden");
+    }, 420);
+  }
+
+  if (prefersReducedMotion || hasSeenIntro) {
+    dismissLoader(true);
+    return;
+  }
+
   const brandName = "ADNA.";
   const textContainer = document.createElement("div");
   textContainer.className = "loader-text";
@@ -15,34 +49,36 @@ window.addEventListener("load", function () {
     textContainer.appendChild(charSpan);
   });
   if (line) line.appendChild(textContainer);
-  const chars = document.querySelectorAll(".loader-text .char");
-  setTimeout(() => {
-    if (line) line.classList.add("is-unfolded");
-  }, 100);
-  setTimeout(() => {
-    chars.forEach((char, index) => {
+
+  if (skipBtn) {
+    skipBtn.addEventListener("click", () => dismissLoader(false));
+  }
+
+  window.addEventListener("load", function () {
+    const chars = document.querySelectorAll(".loader-text .char");
+    timers.push(
       setTimeout(() => {
-        char.classList.add("is-visible");
-      }, index * 100);
-    });
-  }, 1200);
-  setTimeout(() => {
-    chars.forEach((char, index) => {
+        if (line) line.classList.add("is-unfolded");
+      }, 40)
+    );
+    timers.push(
       setTimeout(() => {
-        char.classList.remove("is-visible");
-      }, index * 100);
-    });
-  }, 3200);
-  setTimeout(() => {
-    if (line) line.classList.remove("is-unfolded");
-  }, 4200);
-  setTimeout(() => {
-    if (loaderWrapper) loaderWrapper.classList.add("is-exiting");
-  }, 5000);
-  setTimeout(() => {
-    if (loaderWrapper) loaderWrapper.classList.add("hidden");
-  }, 5800);
-});
+        chars.forEach((char, index) => {
+          timers.push(
+            setTimeout(() => {
+              char.classList.add("is-visible");
+            }, index * 55)
+          );
+        });
+      }, 360)
+    );
+    timers.push(
+      setTimeout(() => {
+        dismissLoader(false);
+      }, 1550)
+    );
+  });
+})();
 
 // =======================================================
 // ===== BAGIAN 2: LOGIKA UTAMA DENGAN SEMUA PERBAIKAN =====

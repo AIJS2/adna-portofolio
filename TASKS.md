@@ -18,7 +18,7 @@
 
 ## II. Navigation Chrome, Loading Experience & Physics Slider Engine Overhaul
 
-- [ ] **Task 05:** Overhaul the Unfolding Line Loader (`#loader-wrapper`) — streamline initial animation timing from 5.8s to 1.6s, add an interactive `Skip Intro` button, `sessionStorage` repeat-visit instant bypass, and `prefers-reduced-motion` accessibility bypass
+- [x] **Task 05:** Overhaul the Unfolding Line Loader (`#loader-wrapper`) — streamline initial animation timing from 5.8s to 1.6s, add an interactive `Skip Intro` button, `sessionStorage` repeat-visit instant bypass, and `prefers-reduced-motion` accessibility bypass
 - [ ] **Task 06:** Build a persistent, responsive Glassmorphic Top Navigation Bar (`header.site-header`) visible across all 4 sections on both Desktop and Mobile, with numbered section links (`01 Home`, `02 About`, `03 Work`, `04 Contact`), active state indicator, and mobile quick-navigation bar
 - [ ] **Task 07:** Implement Dual-Theme Architecture (**Editorial Warm Ivory** `#FAF7F2` vs **Obsidian Studio Dark** `#0B0D13`) with a persistent header theme toggle (`localStorage` + system `prefers-color-scheme` sync)
 - [ ] **Task 08:** Upgrade the Horizontal Navigation Engine in `script.js` — add smart Mouse Wheel / Trackpad navigation (`wheel` event that respects inner scrollable containers), clickable `.slider-track` position jumping, and interactive section pagination dots

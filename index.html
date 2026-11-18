@@ -42,8 +42,13 @@
   </head>
   <body>
     <!-- ===== LOADING SCREEN ===== -->
-    <div id="loader-wrapper">
-      <div class="unfolding-line"></div>
+    <div id="loader-wrapper" role="status" aria-label="Loading ADNA portfolio">
+      <div class="unfolding-line">
+        <span class="loader-kicker">INITIALIZING PORTFOLIO // 2026</span>
+      </div>
+      <button type="button" id="skip-loader-btn" class="skip-loader-btn" aria-label="Skip intro animation">
+        Skip Intro <span class="skip-key">ESC</span>
+      </button>
     </div>
 
     <!-- ===== MAIN WEBSITE CONTAINER ===== -->
