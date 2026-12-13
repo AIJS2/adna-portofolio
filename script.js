@@ -448,23 +448,23 @@ document.addEventListener("DOMContentLoaded", () => {
         "A session-cached loading animation that stays out of the way on return visits.",
         "Responsive layouts tuned for both desktop experiments and mobile swiping."
       ],
-      liveUrl: "https://github.com/AIJS2/adna-portofolio",
+      liveUrl: "https://adnaiz.site/",
       codeUrl: "https://github.com/AIJS2/adna-portofolio"
     },
     "2": {
-      category: "INTERFACE EXPERIMENT",
-      status: "CONCEPT",
-      title: "Digital Playground",
-      desc: "A concept space for testing modular layouts, visual systems, and interface ideas before they become too serious.",
-      tags: ["Frontend", "Visual Systems", "Layout Experiments", "Interaction"],
+      category: "FULL-STACK TELEMETRY",
+      status: "ACTIVE BUILD",
+      title: "ANALYZIZ — F1 Analytics",
+      desc: "A full-stack Formula 1 telemetry, live timing, and championship analytics platform pairing a FastAPI real-time backend with a Pit Wall React interface.",
+      tags: ["React 19", "TypeScript", "FastAPI", "WebSockets", "Tailwind CSS"],
       highlights: [
-        "Small interface studies built with plain HTML, CSS, and JavaScript.",
-        "Visual direction that prioritizes personality without losing hierarchy.",
-        "A sandbox for testing layout rhythm, type pairings, and interaction patterns.",
-        "Ideas stay intentionally lightweight so they are easy to reshape."
+        "Live timing tower with WebSocket streaming, gap tracking, mini-sectors, and title impact calculation.",
+        "Interactive 25-circuit vector maps, telemetry lap comparisons, and race strategy simulators.",
+        "Hardened FastAPI backend with single-flight caching, rate-limited WebSockets, and 124 automated tests.",
+        "55 frontend test suites (421 tests) verifying championship countback math and broadcast overlays."
       ],
       liveUrl: null,
-      codeUrl: null
+      codeUrl: "https://github.com/AIJS2/adnaizf1"
     },
     "3": {
       category: "MOTION STUDY",
@@ -504,9 +504,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("modal-state-copy").textContent =
       data.status === "IN PROGRESS"
         ? "An ongoing experiment."
-        : data.status === "CONCEPT"
-          ? "A place for ideas to breathe."
-          : "A playground for motion studies.";
+        : data.status === "ACTIVE BUILD"
+          ? "Actively built & verified end-to-end."
+          : data.status === "CONCEPT"
+            ? "A place for ideas to breathe."
+            : "A playground for motion studies.";
     
     const tagsContainer = document.getElementById("modal-tags");
     tagsContainer.innerHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join("");

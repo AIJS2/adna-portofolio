@@ -155,8 +155,8 @@ h4,
 }
 .hero-right .text-mask {
   position: relative;
-  left: -220px;
-  top: 250px;
+  left: clamp(-220px, -14vw, -80px);
+  top: clamp(180px, 24vh, 250px);
 }
 .tagline {
   font-size: 35px;
@@ -1077,7 +1077,7 @@ body.on-page-3 .slider-container {
   .vertical-text { font-size: 60px; }
   .hero-left .welcome, .hero-left .adna { font-size: 40px; }
   .tagline { font-size: 28px; }
-  .hero-right .text-mask { left: -150px; top: 200px; }
+  .hero-right .text-mask { left: clamp(-150px, -12vw, -60px); top: clamp(140px, 20vh, 200px); }
   #about-page { padding: 0 60px; }
   .background-text { font-size: 12rem; }
   .profile-title { font-size: 4rem; }
