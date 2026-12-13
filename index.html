@@ -4,560 +4,188 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Meta Tags for SEO & Social Sharing -->
-    <title>ADNA. · Abdul Aziz Adnan | Full-Stack Engineer &amp; Creative Technologist</title>
-    <link rel="canonical" href="https://adnaiz.site/" />
-    <meta name="author" content="Abdul Aziz Adnan (Adna)" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#090b10" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Meta Tags for Security, SEO & Social Sharing -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://adnaiz.site; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests"
+      content="default-src 'self'; script-src 'self' https://kit.fontawesome.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://ka-f.fontawesome.com; frame-src https://www.google.com;"
     />
-
-    <!-- Favicon & PWA Manifest -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/images/android-chrome-512x512.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/images/android-chrome-192x192.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
-    <link rel="icon" href="/images/favicon.ico" />
-    <link rel="manifest" href="/images/site.webmanifest" />
+    <title>Adna Portfolio</title>
+    
+    <!-- ====================================================== -->
+    <!-- ===== KODE FAVICON LENGKAP ===== -->
+    <!-- ====================================================== -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/images/android-chrome-512x512.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="icon" href="/images/favicon.ico"> 
+    <link rel="manifest" href="/images/site.webmanifest">
+    <!-- ====================================================== -->
 
     <meta
       name="description"
-      content="Portfolio of Abdul Aziz Adnan (Adna), Full-Stack Engineer &amp; Creative Technologist specializing in real-time F1 telemetry dashboards, FastAPI/React 19 systems, and interactive web architecture."
+      content="Personal portfolio of Adna, a creative developer and designer."
     />
-    <meta
-      name="keywords"
-      content="Abdul Aziz Adnan, Adna, Adnaiz, Full-Stack Engineer, Creative Technologist, F1 Telemetry Dashboard, FastAPI, React 19, TypeScript, Web Developer Portfolio"
-    />
-
-    <!-- Open Graph / Facebook / LinkedIn -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ADNA. Portfolio" />
-    <meta property="og:url" content="https://adnaiz.site/" />
-    <meta property="og:title" content="ADNA. · Abdul Aziz Adnan | Full-Stack Engineer &amp; Creative Technologist" />
+    <meta property="og:title" content="Adna Portfolio" />
     <meta
       property="og:description"
-      content="Explore full-stack telemetry platforms, kinetic web interfaces, and security-hardened systems engineered by Abdul Aziz Adnan."
+      content="Exploring the creative and technical journey of Adna."
     />
-    <meta property="og:image" content="https://adnaiz.site/images/ADNA_OG.jpg" />
-    <meta property="og:image:alt" content="ADNA. — Abdul Aziz Adnan Engineering &amp; Design Portfolio" />
-    <meta property="og:locale" content="en_US" />
-
-    <!-- Twitter / X Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@micromanager_1" />
-    <meta name="twitter:creator" content="@micromanager_1" />
-    <meta name="twitter:title" content="ADNA. · Abdul Aziz Adnan | Full-Stack Engineer &amp; Creative Technologist" />
-    <meta
-      name="twitter:description"
-      content="Full-Stack Engineer &amp; Creative Technologist building real-time F1 telemetry dashboards, resilient APIs, and kinetic web experiences."
-    />
-    <meta name="twitter:image" content="https://adnaiz.site/images/ADNA_OG.jpg" />
-
-    <!-- Schema.org JSON-LD Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Person",
-            "@id": "https://adnaiz.site/#person",
-            "name": "Abdul Aziz Adnan",
-            "alternateName": ["Adna", "Aziz"],
-            "url": "https://adnaiz.site/",
-            "image": "https://adnaiz.site/images/azizz.png",
-            "email": "mailto:aiziznor@gmail.com",
-            "jobTitle": "Full-Stack Engineer & Creative Technologist",
-            "knowsAbout": [
-              "Full-Stack Web Development",
-              "Real-Time Telemetry Systems",
-              "React 19",
-              "TypeScript",
-              "Python FastAPI",
-              "Application Security (OWASP)",
-              "UI/UX Engineering"
-            ],
-            "sameAs": [
-              "https://www.linkedin.com/in/abdulazizadnan/",
-              "https://x.com/micromanager_1",
-              "https://www.instagram.com/meazsiz/"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://adnaiz.site/#website",
-            "url": "https://adnaiz.site/",
-            "name": "ADNA. · Abdul Aziz Adnan Portfolio",
-            "publisher": { "@id": "https://adnaiz.site/#person" },
-            "inLanguage": "en"
-          },
-          {
-            "@type": "ItemList",
-            "@id": "https://adnaiz.site/#projects",
-            "name": "Featured Engineering & Design Case Studies",
-            "itemListElement": [
-              {
-                "@type": "SoftwareApplication",
-                "position": 1,
-                "name": "F1 Pit Wall · Full-Stack Telemetry & Championship Intelligence Platform",
-                "applicationCategory": "DeveloperApplication",
-                "operatingSystem": "Web",
-                "author": { "@id": "https://adnaiz.site/#person" },
-                "description": "Real-time Formula 1 telemetry, SignalR live timing tower, 60fps ghost race replay, and championship math simulator built with FastAPI, React 19, TypeScript 5.7, and Redis."
-              },
-              {
-                "@type": "WebApplication",
-                "position": 2,
-                "name": "ADNA. Kinetic Editorial Portfolio Engine",
-                "url": "https://adnaiz.site/",
-                "applicationCategory": "DesignApplication",
-                "operatingSystem": "Web",
-                "author": { "@id": "https://adnaiz.site/#person" }
-              }
-            ]
-          }
-        ]
-      }
-    </script>
+ 
+    <meta property="og:image" content="images/ADNA_OG.jpg" />
 
     <!-- Stylesheets and Fonts -->
     <link rel="stylesheet" href="style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@500&family=Poppins:wght@400;600&family=Source+Code+Pro:wght@400&display=swap"
       rel="stylesheet"
+      crossorigin="anonymous"
     />
+    
+    <!-- Font Awesome Icons -->
+    <script
+      src="https://kit.fontawesome.com/0052d9b045.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
   </head>
   <body>
     <!-- ===== LOADING SCREEN ===== -->
-    <div id="loader-wrapper" role="status" aria-label="Loading ADNA portfolio">
-      <div class="unfolding-line">
-        <span class="loader-kicker">INITIALIZING PORTFOLIO // 2026</span>
-      </div>
-      <button type="button" id="skip-loader-btn" class="skip-loader-btn" aria-label="Skip intro animation">
-        Skip Intro <span class="skip-key">ESC</span>
-      </button>
+    <div id="loader-wrapper">
+      <div class="unfolding-line"></div>
     </div>
-
-    <!-- ===== PERSISTENT GLASSMORPHIC HEADER (ALL SECTIONS & MOBILE) ===== -->
-    <header class="site-header" role="banner">
-      <a href="#home" class="site-brand" data-target="0" aria-label="ADNA Home">
-        <span class="site-brand-dot" aria-hidden="true"></span>
-        <span>ADNA<span class="accent-dot">.</span></span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary portfolio sections">
-        <a href="#home" class="site-nav-link is-active" data-target="0" aria-current="page">
-          <span class="nav-index">01</span> Home
-        </a>
-        <a href="#about" class="site-nav-link" data-target="1">
-          <span class="nav-index">02</span> About
-        </a>
-        <a href="#portfolio" class="site-nav-link" data-target="2">
-          <span class="nav-index">03</span> Work
-        </a>
-        <a href="#contact" class="site-nav-link" data-target="3">
-          <span class="nav-index">04</span> Contact
-        </a>
-      </nav>
-
-      <div class="site-header-actions">
-        <a href="mailto:aiziznor@gmail.com" class="header-email-pill" title="Send email to aiziznor@gmail.com">
-          <span class="status-led" aria-hidden="true"></span>
-          <span class="email-text">aiziznor@gmail.com</span>
-        </a>
-        <button
-          type="button"
-          id="theme-toggle-btn"
-          class="theme-toggle-btn"
-          aria-label="Toggle dark and light theme"
-          title="Switch theme (Shortcut: T)"
-        >
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Screen-reader live section announcer -->
-    <div id="route-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
     <!-- ===== MAIN WEBSITE CONTAINER ===== -->
     <main class="page-container">
       <!-- PAGE 1: HERO -->
-      <section class="page hero-page" id="home-page" aria-label="01 Home">
-        <div class="vertical-wrapper" aria-hidden="true">
+      <section class="page hero-page">
+        <header class="navbar">
+          <nav>
+            <a href="#about" data-target="1">About</a> /
+            <a href="#portfolio" data-target="2">Portfolio</a> /
+            <a href="#contact" data-target="3">Contact me</a>
+          </nav>
+          <div class="email">aiziznor@gmail.com</div>
+        </header>
+        <div class="vertical-wrapper">
           <div class="vertical-text">© 2026</div>
         </div>
         <section class="hero">
           <div class="hero-left">
-            <div class="hero-status-bar">
-              <span class="availability-pill">
-                <span class="status-led" aria-hidden="true"></span>
-                Available for Select Engineering &amp; Design Projects · 2026
-              </span>
-              <span class="hero-clock-pill" id="local-time-readout">ID // UTC+7</span>
-            </div>
             <div class="text-mask"><h2 class="welcome">Welcome</h2></div>
             <div class="text-mask"><h2 class="welcome">to</h2></div>
-            <div class="text-mask"><h2 class="adna highlight">Adna.</h2></div>
-            <p class="hero-lead">
-              Full-Stack Engineer &amp; Creative Technologist crafting high-density telemetry systems,
-              mission-critical web applications, and kinetic digital experiences.
-            </p>
-            <div class="hero-cta-group">
-              <a href="#portfolio" class="btn-primary-hero" data-target="2">
-                Explore Featured Work
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-              <a href="#about" class="btn-secondary-hero" data-target="1">
-                Technical Arsenal
-              </a>
-            </div>
-            <div class="hero-metrics-strip" aria-label="Core engineering metrics">
-              <div class="hero-metric-card">
-                <span class="metric-value">04+</span>
-                <span class="metric-label">Flagship Systems</span>
-              </div>
-              <div class="hero-metric-card">
-                <span class="metric-value">374</span>
-                <span class="metric-label">Automated Tests</span>
-              </div>
-              <div class="hero-metric-card">
-                <span class="metric-value">60fps</span>
-                <span class="metric-label">Telemetry &amp; Motion</span>
-              </div>
-              <div class="hero-metric-card">
-                <span class="metric-value">OWASP</span>
-                <span class="metric-label">Hardened Stack</span>
-              </div>
-            </div>
+            <div class="text-mask"><h2 class="adna highlight">Adna</h2></div>
           </div>
           <div class="hero-right">
             <div class="text-mask">
-              <p class="tagline">PRECISION ENGINEERING<br />MEETS EDITORIAL DESIGN</p>
+              <p class="tagline">LET’S PRETEND THIS<br> LOOKS PROFESSIONAL</p>
             </div>
             <div class="brand-block">
               <div class="brand">ADNA.</div>
-              <div class="brand-tagline">engineered &amp; designed<br />by Abdul Aziz Adnan</div>
+              <div class="brand-tagline">a self made design<br />by Aziz</div>
             </div>
           </div>
         </section>
       </section>
 
       <!-- PAGE 2: ABOUT -->
-      <section class="page portfolio-page scrollable-panel" id="about-page" aria-label="02 About">
-        <div class="background-text" aria-hidden="true">ADNA</div>
+      <section class="page portfolio-page" id="about-page">
+        <a href="#" class="logo" data-target="0">ADNA.</a>
+        <div class="background-text">ADNA</div>
         <div class="profile-content">
           <div class="profile-left">
-            <span class="section-kicker">02 // ENGINEER PROFILE &amp; ARSENAL</span>
             <h1 class="profile-title">
               <span class="line">Hello,</span>
               <span class="line">I'M AZIZ!</span>
             </h1>
             <p class="profile-bio">
-              I'm <strong>Abdul Aziz Adnan (Adna)</strong>, a Full-Stack Engineer and Creative Technologist
-              who builds real-time telemetry platforms, resilient backend APIs, and kinetic web interfaces.
-              I enjoy dissecting complex systems, optimizing every millisecond of latency, and turning dense data into clear visual stories.
+              Hey there! I'm Aziz, a curious problem solver who loves
+              technology, creativity, and occasionally breaking things just to
+              see how they work (don't worry, I usually fix them... eventually).
             </p>
-            <div class="arsenal-bento-grid" aria-label="Technical arsenal by domain">
-              <div class="arsenal-card">
-                <span class="arsenal-domain">Frontend &amp; Interactive UI</span>
-                <div class="arsenal-tags">
-                  <span>React 19</span>
-                  <span>TypeScript 5.7</span>
-                  <span>Tailwind CSS v4</span>
-                  <span>Vite 7</span>
-                  <span>Canvas / SVG</span>
-                  <span>HTML5 / CSS3</span>
-                </div>
-              </div>
-              <div class="arsenal-card">
-                <span class="arsenal-domain">Backend, Data &amp; Telemetry</span>
-                <div class="arsenal-tags">
-                  <span>Python 3.12</span>
-                  <span>FastAPI</span>
-                  <span>Redis Cache</span>
-                  <span>FastF1 / OpenF1</span>
-                  <span>SQLite / Prisma</span>
-                  <span>SignalR Live</span>
-                </div>
-              </div>
-              <div class="arsenal-card">
-                <span class="arsenal-domain">Security, Quality &amp; DevOps</span>
-                <div class="arsenal-tags">
-                  <span>OWASP Hardening</span>
-                  <span>Vitest &amp; Unittest</span>
-                  <span>Docker Compose</span>
-                  <span>GitHub Actions CI</span>
-                  <span>Sentry &amp; SlowAPI</span>
-                </div>
-              </div>
-            </div>
-            <div class="pillars-strip" aria-label="Core engineering pillars">
-              <div class="pillar-item">
-                <span class="pillar-index">01</span>
-                <div>
-                  <strong>Mission-Critical Telemetry</strong>
-                  <p>Sub-second live timing feeds, dual-source fallback pipelines, and tabular HUD precision.</p>
-                </div>
-              </div>
-              <div class="pillar-item">
-                <span class="pillar-index">02</span>
-                <div>
-                  <strong>Kinetic Web Architecture</strong>
-                  <p>Physics-driven interactions, 60fps Canvas/SVG rendering, and zero-CLS layouts.</p>
-                </div>
-              </div>
-              <div class="pillar-item">
-                <span class="pillar-index">03</span>
-                <div>
-                  <strong>Security-First Engineering</strong>
-                  <p>Strict CSP, SSRF/XSS defenses, timing-safe auth, and automated regression suites.</p>
-                </div>
-              </div>
-            </div>
           </div>
           <div class="profile-right">
             <div class="image-wrapper">
-              <img
-                src="images/azizz.png"
-                alt="Portrait of Abdul Aziz Adnan (Adna), Full-Stack Engineer and Creative Technologist"
-                class="profile-photo"
-                width="350"
-                height="450"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="color-block" aria-hidden="true"></div>
-              <div class="portrait-caption-badge">
-                <span class="status-led" aria-hidden="true"></span>
-                <span>Abdul Aziz Adnan · Full-Stack &amp; Telemetry</span>
-              </div>
+              <img src="images/azizz.png" alt="Photo of Aziz" class="profile-photo" />
+              <div class="color-block"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- PAGE 3: FEATURED PORTFOLIO SHOWCASE -->
-      <section class="page portfolio-showcase-page scrollable-panel" id="bridge-page" aria-label="03 Featured Work">
-        <div class="showcase-shell">
+      <!-- PAGE 3: PORTFOLIO SHOWCASE -->
+      <section class="page portfolio-showcase-page" id="bridge-page">
+        <div class="portfolio-showcase-container">
           <div class="showcase-header">
-            <div>
-              <span class="section-kicker">03 // SELECTED ENGINEERING &amp; DESIGN WORKS</span>
-              <h2 class="showcase-title">Featured Systems &amp; Case Studies</h2>
-              <p class="teaser-text">Engineered for precision, speed, and visual clarity.</p>
-            </div>
-            <div class="showcase-filters" role="tablist" aria-label="Filter projects by category">
-              <button type="button" class="filter-pill is-active" data-filter="all" aria-selected="true">All Works (04)</button>
-              <button type="button" class="filter-pill" data-filter="telemetry" aria-selected="false">Full-Stack &amp; Telemetry</button>
-              <button type="button" class="filter-pill" data-filter="interactive" aria-selected="false">Interactive Web</button>
-              <button type="button" class="filter-pill" data-filter="security" aria-selected="false">Security &amp; Systems</button>
-            </div>
+            <span class="showcase-subtitle">PORTFOLIO</span>
+            <h2 class="showcase-title">SELECTED PROJECTS</h2>
           </div>
-
-          <div class="projects-bento-grid" id="projects-grid">
-            <!-- FLAGSHIP PROJECT 01: F1 PIT WALL TELEMETRY -->
-            <article class="project-card project-card-flagship" data-category="telemetry" data-project-id="f1-telemetry">
-              <div class="project-accent-bar accent-f1" aria-hidden="true"></div>
-              <div class="project-top-meta">
-                <span class="project-badge badge-flagship">FLAGSHIP CASE STUDY // 01</span>
-                <span class="project-status-tag">FastAPI · React 19 · TypeScript 5.7</span>
-              </div>
-              <div class="project-flagship-body">
-                <div class="project-flagship-copy">
-                  <h3 class="project-name">F1 Pit Wall · Full-Stack Telemetry &amp; Championship Intelligence</h3>
-                  <p class="project-summary">
-                    Mission-control motorsport analytics platform engineered with FastAPI, React 19.1, TypeScript 5.7, Tailwind CSS v4, and Redis.
-                    Integrates FastF1 &amp; OpenF1 timing feeds with an official F1 TV-style Live Timing Tower, 60fps Ghost Race lap replay,
-                    lap-by-lap Speed/Throttle/Delta telemetry traces, and a mathematical World Championship clinch simulator.
-                  </p>
-                  <div class="project-metrics-row">
-                    <div class="proj-stat">
-                      <span class="stat-num">374</span>
-                      <span class="stat-lbl">Unit &amp; UI Tests</span>
-                    </div>
-                    <div class="proj-stat">
-                      <span class="stat-num">15+</span>
-                      <span class="stat-lbl">Telemetry Views</span>
-                    </div>
-                    <div class="proj-stat">
-                      <span class="stat-num">60fps</span>
-                      <span class="stat-lbl">Ghost Lap Replay</span>
-                    </div>
-                    <div class="proj-stat">
-                      <span class="stat-num">2-Tier</span>
-                      <span class="stat-lbl">Redis + Atomic Cache</span>
-                    </div>
-                  </div>
-                  <div class="project-stack-pills">
-                    <span>FastAPI</span>
-                    <span>React 19</span>
-                    <span>TypeScript 5.7</span>
-                    <span>Tailwind v4</span>
-                    <span>FastF1 / OpenF1</span>
-                    <span>Redis</span>
-                    <span>Docker</span>
-                  </div>
-                  <div class="project-actions">
-                    <button type="button" class="btn-case-study" data-open-project="f1-telemetry">
-                      Inspect Architecture &amp; Telemetry
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Live Telemetry HUD Preview Widget -->
-                <div class="telemetry-hud-preview" aria-label="F1 Pit Wall Telemetry HUD Preview">
-                  <div class="hud-header">
-                    <span class="hud-live-dot"></span>
-                    <span class="hud-title">FIA TIMING TOWER // TELEMETRY TRACE</span>
-                    <span class="hud-lap">LAP 54/57</span>
-                  </div>
-                  <div class="hud-driver-rows">
-                    <div class="hud-row hud-row-p1">
-                      <span class="hud-pos">P1</span>
-                      <span class="hud-code">VER</span>
-                      <span class="hud-tire tire-h">H</span>
-                      <span class="hud-lap-time">1:29.412</span>
-                      <span class="hud-gap">LEADER</span>
-                    </div>
-                    <div class="hud-row">
-                      <span class="hud-pos">P2</span>
-                      <span class="hud-code">NOR</span>
-                      <span class="hud-tire tire-m">M</span>
-                      <span class="hud-lap-time">1:29.108</span>
-                      <span class="hud-gap hud-purple">-0.304s</span>
-                    </div>
-                    <div class="hud-row">
-                      <span class="hud-pos">P3</span>
-                      <span class="hud-code">LEC</span>
-                      <span class="hud-tire tire-h">H</span>
-                      <span class="hud-lap-time">1:29.644</span>
-                      <span class="hud-gap">+2.118s</span>
-                    </div>
-                  </div>
-                  <div class="hud-trace-bars" aria-hidden="true">
-                    <div class="trace-row">
-                      <span class="trace-label">SPD</span>
-                      <div class="trace-bar"><div class="trace-fill fill-cyan" style="width: 94%"></div></div>
-                      <span class="trace-val">334 km/h</span>
-                    </div>
-                    <div class="trace-row">
-                      <span class="trace-label">THR</span>
-                      <div class="trace-bar"><div class="trace-fill fill-emerald" style="width: 100%"></div></div>
-                      <span class="trace-val">100%</span>
-                    </div>
-                  </div>
+          <div class="showcase-grid">
+            <div class="project-card" data-project-id="1">
+              <div class="project-num">01</div>
+              <div class="project-content">
+                <span class="project-category">PERSONAL BRANDING</span>
+                <h3 class="project-title">ADNA Portfolio Lab</h3>
+                <p class="project-desc">A playful personal site experimenting with horizontal navigation, editorial type, and a little controlled chaos.</p>
+                <span class="project-status">STATUS: IN PROGRESS</span>
+                <div class="project-tags">
+                  <span class="tag">Vanilla JS</span>
+                  <span class="tag">CSS3</span>
+                  <span class="tag">UI/UX</span>
                 </div>
               </div>
-            </article>
-
-            <!-- PROJECT 02: ADNA KINETIC EDITORIAL ENGINE -->
-            <article class="project-card" data-category="interactive" data-project-id="adna-engine">
-              <div class="project-accent-bar accent-terracotta" aria-hidden="true"></div>
-              <div class="project-top-meta">
-                <span class="project-badge">INTERACTIVE WEB // 02</span>
-                <span class="project-status-tag">adnaiz.site · Zero-Dependency</span>
+            </div>
+            <div class="project-card" data-project-id="2">
+              <div class="project-num">02</div>
+              <div class="project-content">
+                <span class="project-category">INTERFACE EXPERIMENT</span>
+                <h3 class="project-title">Digital Playground</h3>
+                <p class="project-desc">A concept space for trying out modular layouts, visual systems, and interfaces that refuse to feel too ordinary.</p>
+                <span class="project-status">STATUS: CONCEPT</span>
+                <div class="project-tags">
+                  <span class="tag">Frontend</span>
+                  <span class="tag">Visual Systems</span>
+                </div>
               </div>
-              <h3 class="project-name">ADNA. Kinetic Editorial Portfolio Engine</h3>
-              <p class="project-summary">
-                Custom horizontal physics-spring navigation engine with sleep-at-rest RAF optimization,
-                3D perspective parallax, dual-theme token architecture, and Schema.org structured metadata.
-              </p>
-              <div class="project-stack-pills">
-                <span>HTML5 Semantics</span>
-                <span>CSS3 Custom Tokens</span>
-                <span>Spring Physics JS</span>
-                <span>JSON-LD SEO</span>
+            </div>
+            <div class="project-card" data-project-id="3">
+              <div class="project-num">03</div>
+              <div class="project-content">
+                <span class="project-category">MOTION STUDY</span>
+                <h3 class="project-title">Interaction & Motion Lab</h3>
+                <p class="project-desc">A collection of small experiments exploring gesture, spring physics, character reveals, and micro-interactions.</p>
+                <span class="project-status">STATUS: PLAYGROUND</span>
+                <div class="project-tags">
+                  <span class="tag">Creative Code</span>
+                  <span class="tag">Animation</span>
+                </div>
               </div>
-              <div class="project-actions">
-                <button type="button" class="btn-case-study btn-case-secondary" data-open-project="adna-engine">
-                  Case Study Details
-                </button>
-              </div>
-            </article>
-
-            <!-- PROJECT 03: SECURITY HARDENING & CHAOS SUITE -->
-            <article class="project-card" data-category="security" data-project-id="security-suite">
-              <div class="project-accent-bar accent-emerald" aria-hidden="true"></div>
-              <div class="project-top-meta">
-                <span class="project-badge">SECURITY &amp; SYSTEMS // 03</span>
-                <span class="project-status-tag">OWASP Top 10 · 81 Backend Tests</span>
-              </div>
-              <h3 class="project-name">Full-Stack Security Audit &amp; Resilience Harness</h3>
-              <p class="project-summary">
-                End-to-end security hardening pipeline featuring timing-safe API key verification,
-                trusted-proxy rate limiting, SSRF host allowlisting, atomic file-cache locking, and chaos verification tests.
-              </p>
-              <div class="project-stack-pills">
-                <span>OWASP Top 10</span>
-                <span>SlowAPI</span>
-                <span>CSP / HSTS</span>
-                <span>Python Unittest</span>
-              </div>
-              <div class="project-actions">
-                <button type="button" class="btn-case-study btn-case-secondary" data-open-project="security-suite">
-                  Case Study Details
-                </button>
-              </div>
-            </article>
-
-            <!-- PROJECT 04: GEOSPATIAL CIRCUIT VECTOR ENGINE -->
-            <article class="project-card" data-category="telemetry" data-project-id="circuit-vector">
-              <div class="project-accent-bar accent-cyan" aria-hidden="true"></div>
-              <div class="project-top-meta">
-                <span class="project-badge">DATA VISUALIZATION // 04</span>
-                <span class="project-status-tag">SVG / Canvas · 24 FIA Circuits</span>
-              </div>
-              <h3 class="project-name">Geospatial Circuit Vector &amp; Sector Domination Engine</h3>
-              <p class="project-summary">
-                High-precision SVG &amp; Canvas track renderer supporting Turns, DRS/Aero zones, Speed traps,
-                and driver sector domination overlays synchronized with lap distance rulers.
-              </p>
-              <div class="project-stack-pills">
-                <span>SVG Geometry</span>
-                <span>HTML5 Canvas</span>
-                <span>Recharts</span>
-                <span>Tabular Telemetry</span>
-              </div>
-              <div class="project-actions">
-                <button type="button" class="btn-case-study btn-case-secondary" data-open-project="circuit-vector">
-                  Case Study Details
-                </button>
-              </div>
-            </article>
+            </div>
           </div>
-
-          <div class="showcase-footer-bar">
+          <div class="bridge-content">
+            <p class="currently-exploring">CURRENTLY EXPLORING<br><strong>motion systems / creative code / weird interfaces</strong></p>
+            <div class="teaser-wrapper">
+              <p class="teaser-text">My best work is yet to come.</p>
+            </div>
             <a href="#contact" class="cta-link" data-target="3">
-              Have a high-impact system to build? Let's collaborate
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
+              Let's build it together
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 5V19M12 19L18 13M12 19L6 13"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
               </svg>
             </a>
           </div>
@@ -565,183 +193,178 @@
       </section>
 
       <!-- PAGE 4: CONTACT -->
-      <section class="page contact-page scrollable-panel" id="contact-page" aria-label="04 Contact">
-        <div class="contact-hub-shell">
+      <section class="page contact-page" id="contact-page">
+        <div class="contact-center-content">
           <div class="contact-left-col">
-            <span class="section-kicker">04 // INITIATE TRANSMISSION</span>
-            <h2 class="contact-heading">Let's Build Something Extraordinary</h2>
-            <p class="contact-subcopy">
-              Fun fact: 83.76% of teams who reach out ship faster, cleaner, and more resilient software.
-              <span>(Okay fine, I made up the percentage, but the engineering rigor is 100% real.)</span>
+            <span class="contact-eyebrow">04 / OPEN CHANNEL</span>
+            <h2 class="contact-title">Have an idea?<br /><em>Let's make it weird.</em></h2>
+            <p class="contact-intro">
+              I like thoughtful interfaces, playful experiments, and projects
+              with room for a little personality.
             </p>
-
-            <div class="direct-email-card">
-              <div>
-                <span class="direct-email-label">DIRECT CHANNEL</span>
-                <a href="mailto:aiziznor@gmail.com" class="direct-email-address">aiziznor@gmail.com</a>
-              </div>
-              <div class="direct-email-actions">
-                <button type="button" id="copy-email-btn" class="btn-copy-email" data-email="aiziznor@gmail.com">
-                  Copy Email
-                </button>
-                <a href="mailto:aiziznor@gmail.com" class="contact-main-link">I read your mind</a>
-              </div>
+            <div class="contact-availability">
+              <span class="availability-dot"></span>
+              <span>AVAILABLE FOR SELECTED PROJECTS</span>
             </div>
+            <div class="contact-chips">
+              <button type="button" class="chip" data-subject="Project Inquiry: UI/UX Design" data-label="UI/UX Design"><span>01</span> Need UI/UX Design <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+              <button type="button" class="chip" data-subject="Project Inquiry: Web Development" data-label="Web Development"><span>02</span> Need Web Development <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+              <button type="button" class="chip" data-subject="Hello Aziz! Just saying hi" data-label="Just saying hi"><span>03</span> Just saying hi <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+            </div>
+            <a href="mailto:aiziznor@gmail.com" class="contact-main-link" id="contact-button" data-user="aiziznor" data-domain="gmail.com">
+              <span>I read your mind</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
 
-            <div class="socials-container">
-              <p class="socials-title">Digital Presence &amp; Profiles</p>
-              <div class="social-cards-grid">
-                <a href="https://www.linkedin.com/in/abdulazizadnan/" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="LinkedIn">
-                  <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                  </svg>
-                  <div>
-                    <strong>LinkedIn</strong>
-                    <span>/in/abdulazizadnan</span>
-                  </div>
-                </a>
-                <a href="https://x.com/micromanager_1" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="X/Twitter">
-                  <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
-                  </svg>
-                  <div>
-                    <strong>X / Twitter</strong>
-                    <span>@micromanager_1</span>
-                  </div>
-                </a>
-                <a href="https://www.instagram.com/meazsiz/" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="Instagram">
-                  <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                  <div>
-                    <strong>Instagram</strong>
-                    <span>@meazsiz</span>
-                  </div>
-                </a>
+          <div class="contact-right-col">
+            <div class="contact-form-card">
+              <div class="contact-form-header">
+                <h3>Drop a line</h3>
+                <p>Send a direct message or pick a topic to get started</p>
+              </div>
+
+              <!-- Form Simpel (Netlify-ready) -->
+              <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" class="simple-form">
+                <input type="hidden" name="form-name" value="contact" />
+                <p hidden><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
+                <input type="hidden" name="subject" id="form-subject" value="General Inquiry" />
+                <div class="input-group">
+                  <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="input-group">
+                  <input type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="input-group">
+                  <textarea name="message" id="form-message" rows="3" placeholder="Tell me about your project or idea..." required></textarea>
+                </div>
+
+                <div data-netlify-recaptcha="true"></div>
+
+                <button type="submit" class="simple-submit">
+                  <span>SEND MESSAGE</span>
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                </button>
+              </form>
+              <div id="form-success" class="form-success">
+                <p>Pesan terkirim! Terima kasih telah menghubungi saya.</p>
+              </div>
+              <div id="form-error" class="form-error" role="alert">
+                <p>Maaf, pesan gagal terkirim. Silakan coba lagi atau kirim pesan langsung via email.</p>
               </div>
             </div>
           </div>
-
-          <!-- Interactive Project Inquiry Composer -->
-          <form id="contact-composer-form" class="contact-composer-card" novalidate>
-            <div class="composer-header">
-              <span class="composer-kicker">QUICK BRIEF COMPOSER</span>
-              <span class="composer-status">Encrypted Mailto Dispatch</span>
-            </div>
-            <!-- Honeypot field for anti-bot protection -->
-            <input type="text" name="website_hp" id="website-hp" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <div class="form-row-two">
-              <label class="form-field">
-                <span>Your Name</span>
-                <input type="text" id="inq-name" name="name" placeholder="Alex Rivera" maxlength="80" required />
-              </label>
-              <label class="form-field">
-                <span>Your Email</span>
-                <input type="email" id="inq-email" name="email" placeholder="alex@company.com" maxlength="120" required />
-              </label>
-            </div>
-            <div class="form-field">
-              <span>Inquiry Scope</span>
-              <div class="scope-pills" role="radiogroup" aria-label="Inquiry scope">
-                <button type="button" class="scope-pill is-selected" data-scope="Full-Stack Engineering">Full-Stack</button>
-                <button type="button" class="scope-pill" data-scope="Telemetry &amp; Data Dashboard">Telemetry UI</button>
-                <button type="button" class="scope-pill" data-scope="Security &amp; Audit">Security Audit</button>
-                <button type="button" class="scope-pill" data-scope="Creative Web Collaboration">Creative Web</button>
-              </div>
-            </div>
-            <label class="form-field">
-              <span>Project Brief or Message</span>
-              <textarea id="inq-message" name="message" rows="3" placeholder="Tell me about your timeline, goals, or architecture needs..." maxlength="1000" required></textarea>
-            </label>
-            <div class="composer-footer">
-              <span id="composer-feedback" class="composer-feedback" role="status" aria-live="polite"></span>
-              <button type="submit" class="btn-dispatch">
-                Prepare &amp; Launch Message
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-              </button>
-            </div>
-          </form>
+        </div>
+        <div class="socials-container">
+          <p>Find me in the wild</p>
+          <div class="social-icons">
+            <a href="https://www.instagram.com/meazsiz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://x.com/micromanager_1" target="_blank" rel="noopener noreferrer" aria-label="X/Twitter">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/abdulazizadnan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
         </div>
       </section>
     </main>
 
-    <!-- ===== SLIDER UI & PAGINATION DOTS ===== -->
-    <div class="slider-container" role="region" aria-label="Section progress control">
-      <div class="slider-top-row">
-        <p class="slider-label">01 // SLIDE TO EXPLORE</p>
-        <div class="slider-dots" role="tablist" aria-label="Jump to section">
-          <button type="button" class="slider-dot is-active" data-target="0" aria-label="Section 01 Home" aria-selected="true"></button>
-          <button type="button" class="slider-dot" data-target="1" aria-label="Section 02 About" aria-selected="false"></button>
-          <button type="button" class="slider-dot" data-target="2" aria-label="Section 03 Portfolio Work" aria-selected="false"></button>
-          <button type="button" class="slider-dot" data-target="3" aria-label="Section 04 Contact" aria-selected="false"></button>
-        </div>
-      </div>
-      <div class="slider" title="Drag or click to switch sections">
+    <!-- ===== SLIDER UI ===== -->
+    <div class="slider-container">
+      <p class="slider-label">START HERE</p>
+      <div class="slider">
         <div class="slider-track"></div>
         <div class="slider-handle"></div>
-      </div>
-      <div class="slider-shortcuts" aria-hidden="true">
-        <span><kbd>1</kbd>-<kbd>4</kbd> Section</span>
-        <span><kbd>←</kbd><kbd>→</kbd> Slide</span>
-        <span><kbd>T</kbd> Theme</span>
       </div>
     </div>
 
     <!-- ===== SWIPE HINT ANIMASI (KHUSUS MOBILE) ===== -->
-    <div class="animated-swipe-hint" aria-hidden="true">
-      <svg class="swipe-chevron swipe-chevron-left" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
+    <div class="animated-swipe-hint">
+      <i class="fa-solid fa-chevron-left"></i>
       <span>SWIPE</span>
-      <svg class="swipe-chevron swipe-chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
+      <i class="fa-solid fa-chevron-right"></i>
     </div>
 
-    <!-- ===== INTERACTIVE CASE STUDY DEEP-DIVE MODAL ===== -->
-    <div
-      id="project-modal"
-      class="project-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-hidden="true"
-      aria-labelledby="modal-project-title"
-    >
-      <div class="project-modal-backdrop" data-close-modal="true"></div>
-      <div class="project-modal-dialog" role="document">
-        <div class="modal-header">
-          <div>
-            <span class="modal-kicker" id="modal-project-kicker">CASE STUDY DEEP DIVE</span>
-            <h3 class="modal-title" id="modal-project-title">Project Architecture</h3>
+    <div class="mobile-page-nav" aria-label="Page navigation">
+      <button type="button" class="mobile-page-button" data-mobile-direction="-1" aria-label="Previous page">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      </button>
+      <span class="mobile-page-indicator" aria-live="polite">01 — START</span>
+      <button type="button" class="mobile-page-button" data-mobile-direction="1" aria-label="Next page">
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+    
+    <!-- ===== PROJECT DETAIL MODAL OVERLAY ===== -->
+    <div id="project-modal" class="modal-overlay">
+      <div class="modal-sheet">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+        <aside class="modal-side-rail" aria-hidden="true">
+          <span>ADNA / ARCHIVE</span>
+          <span class="modal-rail-line"></span>
+          <span id="modal-rail-number">01</span>
+        </aside>
+        <div class="modal-header-accent">
+          <div class="modal-header-copy">
+            <span class="modal-kicker">SELECTED EXPERIMENT / <span id="modal-project-num">01</span></span>
+            <span class="modal-category" id="modal-category">PERSONAL BRANDING</span>
+            <h2 class="modal-title" id="modal-title">Project Title</h2>
           </div>
-          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close case study modal">
-            ESC ✕
-          </button>
+          <div class="modal-visual" aria-hidden="true">
+            <span class="modal-visual-grid"></span>
+            <span class="modal-visual-cross modal-cross-one"></span>
+            <span class="modal-visual-cross modal-cross-two"></span>
+            <span class="modal-visual-number">01</span>
+            <span class="modal-visual-line"></span>
+            <span class="modal-visual-dot"></span>
+          </div>
+          <span class="modal-coordinate modal-coordinate-top">34° 02' 18" N / 118° 14' 37" W</span>
+          <div class="modal-header-bottom">
+            <span class="modal-status" id="modal-status">IN PROGRESS</span>
+            <span class="modal-scroll-note">SCROLL TO EXPLORE</span>
+          </div>
         </div>
         <div class="modal-body">
-          <p class="modal-overview" id="modal-project-overview"></p>
-          <div class="modal-highlights-grid">
-            <div class="modal-box">
-              <span class="modal-box-label">Architecture &amp; Engineering Highlights</span>
-              <ul class="modal-list" id="modal-project-highlights"></ul>
+          <p class="modal-desc" id="modal-desc">Detailed case study description goes here...</p>
+
+          <div class="modal-meta-grid">
+            <div class="modal-section modal-meta-card">
+              <h4><i class="fa-solid fa-code"></i> BUILT WITH</h4>
+              <div class="modal-tags" id="modal-tags"></div>
             </div>
-            <div class="modal-box">
-              <span class="modal-box-label">Verification &amp; Performance Metrics</span>
-              <ul class="modal-list" id="modal-project-metrics"></ul>
+            <div class="modal-section modal-meta-card modal-status-card">
+              <h4><i class="fa-solid fa-sparkles"></i> STATE</h4>
+              <p id="modal-state-copy">An ongoing experiment.</p>
             </div>
           </div>
-          <div class="modal-stack-row" id="modal-project-stack"></div>
+
+          <div class="modal-section modal-highlights-card">
+            <h4><i class="fa-solid fa-star"></i> KEY HIGHLIGHTS</h4>
+            <ul class="modal-highlights" id="modal-highlights"></ul>
+          </div>
+
+          <div class="modal-actions">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="modal-btn primary" id="modal-live-link">
+              <span>Live Demo</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="modal-btn secondary" id="modal-code-link">
+              <i class="fa-brands fa-github"></i>
+              <span>GitHub Repo</span>
+            </a>
+          </div>
+          <div class="modal-footer-mark">
+            <span>END OF FILE</span>
+            <span class="modal-footer-line"></span>
+            <span>ADNAIZF1 / 2026</span>
+          </div>
         </div>
       </div>
     </div>
-    
+
     <script src="script.js"></script>
   </body>
 </html>
