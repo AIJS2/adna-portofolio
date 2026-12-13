@@ -3,7 +3,9 @@
 /* ================================== */
 :root {
   --ink: #111;
-  --muted-ink: #666;
+  --muted-ink: #6b6b6b;
+  --coral-strong: #b4593e; /* 4.7:1 dengan putih, untuk teks kecil & tombol */
+  --coral-large: #c4694d; /* 3.8:1, hanya untuk teks besar */
   --coral: #e2886d;
   --coral-dark: #c76f57;
   --display-font: "Poppins", sans-serif;
@@ -22,7 +24,15 @@ body {
   font-family: "Montserrat", sans-serif;
   background: #fff;
   color: #111;
+}
+/* Elemen dekoratif/navigasi saja yang tidak bisa diseleksi; teks & email tetap bisa di-copy */
+.slider-container,
+.mobile-page-nav,
+.animated-swipe-hint,
+#loader-wrapper,
+.background-text {
   user-select: none;
+  -webkit-user-select: none;
 }
 body {
   font-family: var(--body-font);
@@ -73,6 +83,7 @@ h4,
 .page {
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   box-sizing: border-box;
   position: relative;
 }
@@ -148,7 +159,7 @@ h4,
   line-height: 1.4;
 }
 .hero-left .highlight {
-  background: #e2886d;
+  background: var(--coral-large);
   color: #fff;
   display: inline-block;
   padding: 2px 12px;
@@ -174,7 +185,7 @@ h4,
 }
 .brand {
   font-weight: bold;
-  color: #e2886d;
+  color: var(--coral-strong);
   font-size: 16px;
   letter-spacing: 1px;
   margin-bottom: 8px;
@@ -385,7 +396,7 @@ body.is-visible .brand-block {
 .showcase-subtitle {
   font-size: 11px;
   letter-spacing: 2px;
-  color: #e2886d;
+  color: var(--coral-strong);
   font-weight: 600;
   text-transform: uppercase;
   display: block;
@@ -416,16 +427,7 @@ body.is-visible .brand-block {
   flex-direction: column;
   justify-content: space-between;
   min-height: 210px;
-  opacity: 0;
-  transform: translateY(30px);
 }
-#bridge-page.active .project-card {
-  opacity: 1;
-  transform: translateY(0);
-}
-#bridge-page.active .project-card:nth-child(1) { transition-delay: 0.2s; }
-#bridge-page.active .project-card:nth-child(2) { transition-delay: 0.35s; }
-#bridge-page.active .project-card:nth-child(3) { transition-delay: 0.5s; }
 
 .project-card:hover {
   transform: translateY(-8px);
@@ -436,14 +438,14 @@ body.is-visible .brand-block {
 .project-num {
   font-family: "Source Code Pro", monospace;
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted-ink);
   font-weight: 600;
   margin-bottom: 10px;
 }
 .project-category {
   font-size: 10px;
   letter-spacing: 1.5px;
-  color: #e2886d;
+  color: var(--coral-strong);
   font-weight: 600;
   text-transform: uppercase;
   display: block;
@@ -465,7 +467,7 @@ body.is-visible .brand-block {
 .project-status {
   display: block;
   margin-bottom: 14px;
-  color: #999;
+  color: var(--muted-ink);
   font-family: "Source Code Pro", monospace;
   font-size: 10px;
   letter-spacing: 0.5px;
@@ -486,22 +488,12 @@ body.is-visible .brand-block {
 }
 .project-card:hover .tag {
   background: #fdf0ec;
-  color: #e2886d;
-}
-.bridge-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: flex-end;
-  width: 100%;
-  margin-top: 15px;
-  text-align: right;
-  gap: 10px;
+  color: var(--coral-strong);
 }
 .currently-exploring {
   align-self: flex-start;
   margin: 0 auto 0 0;
-  color: #999;
+  color: var(--muted-ink);
   font-family: "Source Code Pro", monospace;
   font-size: 10px;
   letter-spacing: 1px;
@@ -514,61 +506,6 @@ body.is-visible .brand-block {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0;
-}
-.teaser-text {
-  font-size: 15px;
-  color: #555;
-  margin: 0;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-  text-align: right;
-}
-.cta-link {
-  font-size: 13.5px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #ffffff;
-  background: #e2886d;
-  padding: 9px 22px;
-  border-radius: 30px;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  font-family: "Poppins", sans-serif;
-  font-weight: 600;
-  box-shadow: 0 4px 14px rgba(226, 136, 109, 0.25);
-  align-self: flex-end;
-}
-.cta-link svg {
-  transition: transform 0.3s ease;
-}
-.cta-link:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 8px 22px rgba(226, 136, 109, 0.35);
-  background: #d97b5e;
-}
-.cta-link:hover svg {
-  transform: translateY(3px);
-}
-.teaser-text span {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s cubic-bezier(0.7, 0, 0.3, 1), 
-              transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
-}
-.teaser-text span.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-#bridge-page .cta-link {
-  opacity: 0;
-  transition: opacity 0.8s ease, transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-}
-#bridge-page.active .cta-link {
-  opacity: 1;
-  transition-delay: 0.6s;
 }
 
 /* ================================== */
@@ -640,7 +577,7 @@ body.is-visible .brand-block {
 .contact-eyebrow {
   display: block;
   margin-bottom: 12px;
-  color: #e2886d;
+  color: var(--coral-strong);
   font-family: "Source Code Pro", monospace;
   font-size: 11px;
   letter-spacing: 2px;
@@ -656,7 +593,7 @@ body.is-visible .brand-block {
   text-align: left;
 }
 .contact-title em {
-  color: #e2886d;
+  color: var(--coral-large);
   font-family: "Playfair Display", serif;
   font-weight: 500;
   letter-spacing: -2px;
@@ -674,7 +611,7 @@ body.is-visible .brand-block {
   align-items: center;
   gap: 8px;
   margin-bottom: 16px;
-  color: #777;
+  color: var(--muted-ink);
   font-family: "Source Code Pro", monospace;
   font-size: 10px;
   letter-spacing: 1px;
@@ -719,7 +656,7 @@ body.is-visible .brand-block {
 .chip span {
   display: block;
   margin-bottom: 8px;
-  color: #e2886d;
+  color: var(--coral-strong);
   font-family: "Source Code Pro", monospace;
   font-size: 10px;
   font-weight: 600;
@@ -744,8 +681,8 @@ body.is-visible .brand-block {
   transform: translate(2px, -2px);
 }
 .chip.active {
-  background: #e2886d;
-  border-color: #e2886d;
+  background: var(--coral-strong);
+  border-color: var(--coral-strong);
   color: #fff;
   box-shadow: 0 14px 30px rgba(226, 136, 109, 0.28);
   transform: translateY(-2px);
@@ -764,7 +701,7 @@ body.is-visible .brand-block {
   padding: 10px 20px;
   border: 1px solid rgba(226, 136, 109, 0.35);
   border-radius: 50px;
-  background: #e2886d;
+  background: var(--coral-strong);
   color: #fff;
   text-decoration: none;
   font-size: 13px;
@@ -811,7 +748,7 @@ body.is-visible .brand-block {
 .contact-form-header p {
   font-family: "Montserrat", sans-serif;
   font-size: 12px;
-  color: #777;
+  color: var(--muted-ink);
   margin: 0;
 }
 .socials-container {
@@ -820,7 +757,7 @@ body.is-visible .brand-block {
   right: 60px;
   text-align: right;
   font-size: 14px;
-  color: #777;
+  color: var(--muted-ink);
   z-index: 1;
 }
 .socials-container p {
@@ -828,26 +765,24 @@ body.is-visible .brand-block {
 }
 .social-icons {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   justify-content: flex-end;
 }
 .social-icons a {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.45);
-  color: #555;
-  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-flex;
+  padding: 4px;
+  color: #444;
+  text-decoration: none;
+  border: 0;
+  background: none;
 }
-.social-icons a:hover {
-  color: #e2886d;
-  transform: translateY(-2px);
+.social-icons a:focus-visible {
+  outline: 2px solid var(--coral-strong);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 .social-icons i {
-  font-size: 20px;
+  font-size: 16px;
 }
 
 /* ==================================================================== */
@@ -952,7 +887,7 @@ body.on-page-3 .slider-container {
 }
 .slider-label {
   font-size: 10px;
-  color: #aaa;
+  color: var(--muted-ink);
   letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-bottom: 12px;
@@ -1206,6 +1141,34 @@ body.on-page-3 .slider-container {
     justify-content: center;
   }
   .slider-container { display: none; }
+
+  /* Halaman Projects di HP: satu kolom dan bisa di-scroll */
+  #bridge-page {
+    display: block;
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 72px 22px 110px;
+    text-align: left;
+  }
+  #bridge-page .portfolio-showcase-container {
+    height: auto;
+    justify-content: flex-start;
+  }
+  #bridge-page .showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  #bridge-page .project-card {
+    min-height: 0;
+    padding: 20px 18px;
+  }
+  #bridge-page .showcase-title { font-size: 1.8rem; }
+  #bridge-page .cta-link { margin-top: 16px; }
+  #about-page { padding-bottom: 90px; }
 }
 
 .animated-swipe-hint {
@@ -1268,7 +1231,7 @@ body.on-page-3 .slider-container {
     opacity: 0.3;
   }
   .mobile-page-indicator {
-    color: #888;
+    color: var(--muted-ink);
     font-family: "Source Code Pro", monospace;
     font-size: 11px;
     letter-spacing: 1px;
@@ -1331,7 +1294,7 @@ body.on-page-3 .slider-container {
   align-items: center;
   gap: 8px;
   color: #ffffff;
-  background: #e2886d;
+  background: var(--coral-strong);
   padding: 10px 26px;
   border-radius: 30px;
   text-decoration: none;
@@ -1348,7 +1311,7 @@ body.on-page-3 .slider-container {
 .cta-link:hover {
   transform: translateY(-3px) scale(1.03);
   box-shadow: 0 8px 22px rgba(226, 136, 109, 0.35);
-  background: #d97b5e;
+  background: #9f4c34;
 }
 .cta-link:hover svg {
   transform: translateY(3px);
@@ -1363,14 +1326,6 @@ body.on-page-3 .slider-container {
 .teaser-text span.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-#bridge-page .cta-link {
-  opacity: 0;
-  transition: opacity 0.8s ease, transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-}
-#bridge-page.active .cta-link {
-  opacity: 1;
-  transition-delay: 0.6s;
 }
 
 /* ==================================================================== */
@@ -1406,6 +1361,8 @@ body.on-page-3 .slider-container {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  /* visible langsung saat dibuka supaya fokus keyboard bisa pindah ke dalam modal */
+  transition: opacity 0.35s ease, visibility 0s;
 }
 .modal-sheet {
   background: #fcfaf8;
@@ -1469,14 +1426,14 @@ body.on-page-3 .slider-container {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  color: #999;
+  color: var(--muted-ink);
   font-family: "Source Code Pro", monospace;
   font-size: 8px;
   letter-spacing: 1px;
   writing-mode: vertical-rl;
 }
 .modal-side-rail span:first-child {
-  color: #e2886d;
+  color: var(--coral-strong);
 }
 .modal-rail-line {
   width: 1px;
@@ -1535,7 +1492,7 @@ body.on-page-3 .slider-container {
 }
 .modal-kicker {
   display: block;
-  color: rgba(17, 17, 17, 0.5);
+  color: var(--muted-ink);
   font-family: "Source Code Pro", monospace;
   font-size: 10px;
   letter-spacing: 1.5px;
@@ -1543,7 +1500,7 @@ body.on-page-3 .slider-container {
 .modal-category {
   display: block;
   margin-top: 30px;
-  color: #e2886d;
+  color: var(--coral-strong);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -1649,43 +1606,6 @@ body.on-page-3 .slider-container {
   transform: rotate(-90deg);
   transform-origin: right bottom;
 }
-.modal-orbit {
-  position: absolute;
-  border: 1px solid rgba(226, 136, 109, 0.55);
-  border-radius: 50%;
-  transform: rotate(-24deg);
-  pointer-events: none;
-}
-.modal-orbit-one {
-  width: 230px;
-  height: 75px;
-  right: 60px;
-  top: 28px;
-}
-.modal-orbit-two {
-  width: 300px;
-  height: 100px;
-  right: 25px;
-  top: 14px;
-  border-color: rgba(255, 255, 255, 0.13);
-}
-.modal-badge-wrapper {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.modal-project-num {
-  font-family: "Poppins", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  color: #ffffff;
-  background: #e2886d;
-  padding: 4px 12px;
-  border-radius: 20px;
-  letter-spacing: 1px;
-}
 .modal-header-bottom {
   position: absolute;
   left: 38px;
@@ -1706,7 +1626,7 @@ body.on-page-3 .slider-container {
   color: #c76f57;
 }
 .modal-scroll-note {
-  color: rgba(17, 17, 17, 0.42);
+  color: var(--muted-ink);
 }
 .modal-body {
   padding: 30px 38px 36px;
@@ -1746,7 +1666,7 @@ body.on-page-3 .slider-container {
   font-size: 11px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #888;
+  color: var(--muted-ink);
   margin: 0 0 12px 0;
   display: flex;
   align-items: center;
@@ -1790,7 +1710,7 @@ body.on-page-3 .slider-container {
   align-items: center;
   gap: 12px;
   margin-top: 30px;
-  color: #aaa;
+  color: var(--muted-ink);
   font-family: "Source Code Pro", monospace;
   font-size: 9px;
   letter-spacing: 1px;
@@ -1815,12 +1735,12 @@ body.on-page-3 .slider-container {
   display: none;
 }
 .modal-btn.primary {
-  background: #e2886d;
+  background: var(--coral-strong);
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(226, 136, 109, 0.3);
 }
 .modal-btn.primary:hover {
-  background: #d97b5e;
+  background: #9f4c34;
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(226, 136, 109, 0.4);
 }
@@ -1907,15 +1827,6 @@ body.on-page-3 .slider-container {
   }
 }
 
-body.chaos-mode .project-card:nth-child(1) {
-  transform: rotate(-1deg) translateY(-4px);
-}
-body.chaos-mode .project-card:nth-child(2) {
-  transform: rotate(1deg) translateY(3px);
-}
-body.chaos-mode .project-card:nth-child(3) {
-  transform: rotate(-0.5deg) translateY(-2px);
-}
 body.chaos-mode .showcase-title,
 body.chaos-mode .profile-title {
   text-shadow: 3px 2px 0 rgba(226, 136, 109, 0.35);
@@ -2240,11 +2151,8 @@ body.chaos-mode .profile-title {
   opacity: 0;
   transform: translateY(12px) scale(0.9);
   transition: opacity 0.45s ease,
-              transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              color 0.25s ease,
-              background 0.25s ease,
-              border-color 0.25s ease,
-              box-shadow 0.25s ease;
+              transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              color 0.25s ease;
 }
 
 #contact-page.active .social-icons a {
@@ -2252,17 +2160,17 @@ body.chaos-mode .profile-title {
   transform: translateY(0) scale(1);
 }
 
-#contact-page.active .social-icons a:nth-child(1) { transition-delay: 0.56s, 0.56s, 0s, 0s, 0s, 0s; }
-#contact-page.active .social-icons a:nth-child(2) { transition-delay: 0.62s, 0.62s, 0s, 0s, 0s, 0s; }
-#contact-page.active .social-icons a:nth-child(3) { transition-delay: 0.68s, 0.68s, 0s, 0s, 0s, 0s; }
+#contact-page.active .social-icons a:nth-child(1) { transition-delay: 0.56s, 0.56s, 0s; }
+#contact-page.active .social-icons a:nth-child(2) { transition-delay: 0.62s, 0.62s, 0s; }
+#contact-page.active .social-icons a:nth-child(3) { transition-delay: 0.68s, 0.68s, 0s; }
+#contact-page.active .social-icons a:nth-child(4) { transition-delay: 0.74s, 0.74s, 0s; }
 
-#contact-page.active .social-icons a:hover {
+/* Hover: ikon "pop" ke atas, tanpa bubble/latar */
+#contact-page.active .social-icons a:hover,
+#contact-page.active .social-icons a:focus-visible {
   transition-delay: 0s;
-  transform: translateY(-3px) scale(1.06);
-  color: #e2886d;
-  border-color: rgba(226, 136, 109, 0.5);
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 18px rgba(226, 136, 109, 0.16);
+  transform: translateY(-6px) scale(1.15);
+  color: var(--coral-strong);
 }
 
 #contact-page::before {
@@ -2298,3 +2206,18 @@ body.chaos-mode .profile-title {
 #contact-page.is-leaving .socials-container {
   animation: channelExitDown 0.22s cubic-bezier(0.55, 0, 0.8, 0.25) both;
 }
+
+/* ===== PERBAIKAN: hover kartu, chaos mode, dan fokus keyboard ===== */
+/* Aturan reveal (#bridge-page.active .project-card) lebih spesifik dari .project-card:hover,
+   jadi efek angkat & chaos mode harus ditulis dengan spesifisitas yang sama */
+#bridge-page.active .project-card:hover,
+#bridge-page.active .project-card:focus-visible {
+  transform: translateY(-8px);
+}
+.project-card:focus-visible {
+  outline: 2px solid var(--coral-strong);
+  outline-offset: 3px;
+}
+body.chaos-mode #bridge-page.active .project-card:nth-child(1) { transform: rotate(-1deg) translateY(-4px); }
+body.chaos-mode #bridge-page.active .project-card:nth-child(2) { transform: rotate(1deg) translateY(3px); }
+body.chaos-mode #bridge-page.active .project-card:nth-child(3) { transform: rotate(-0.5deg) translateY(-2px); }

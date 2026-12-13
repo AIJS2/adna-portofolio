@@ -326,6 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("keydown", (e) => {
     if (isTransitioning || isModalOpen() || isEditableTarget(e.target)) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === "ArrowRight") {
       goToPage(currentPageIndex + 1);
     } else if (e.key === "ArrowLeft") {
@@ -363,17 +364,25 @@ document.addEventListener("DOMContentLoaded", () => {
   let touchStartX = 0;
   let touchEndX = 0;
   const minSwipeDistance = 50;
+  let touchStartY = 0;
+  let touchEndY = 0;
+  let swipeIgnored = false;
   pageContainer.addEventListener('touchstart', (e) => {
     if (!isMobile() || isDragging) return;
+    swipeIgnored = isEditableTarget(e.target) || isModalOpen();
     touchStartX = e.changedTouches[0].clientX;
+    touchStartY = e.changedTouches[0].clientY;
   }, { passive: true });
   pageContainer.addEventListener('touchend', (e) => {
-    if (!isMobile() || isDragging) return;
+    if (!isMobile() || isDragging || swipeIgnored) return;
     touchEndX = e.changedTouches[0].clientX;
+    touchEndY = e.changedTouches[0].clientY;
     handleSwipe();
   });
   function handleSwipe() {
     const distance = touchEndX - touchStartX;
+    // Abaikan gestur yang lebih vertikal (scroll) daripada horizontal
+    if (Math.abs(touchEndY - touchStartY) > Math.abs(distance)) return;
     const isLeftSwipe = distance < -minSwipeDistance;
     const isRightSwipe = distance > minSwipeDistance;
     if (isLeftSwipe) {
@@ -486,6 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const projectModal = document.getElementById("project-modal");
   const modalCloseBtn = document.querySelector(".modal-close");
   const projectCards = document.querySelectorAll(".project-card");
+  let lastFocusedBeforeModal = null;
 
   function openProjectModal(projectId) {
     const data = projectsData[projectId];
@@ -527,17 +537,38 @@ document.addEventListener("DOMContentLoaded", () => {
       codeBtn.hidden = !data.codeUrl;
     }
 
+    lastFocusedBeforeModal = document.activeElement;
     projectModal.classList.add("active");
+    projectModal.setAttribute("aria-hidden", "false");
+    const sheet = projectModal.querySelector(".modal-sheet");
+    if (sheet) sheet.scrollTop = 0;
+    // Paksa style dihitung ulang supaya overlay sudah "visible", lalu pindahkan fokus ke tombol close
+    if (modalCloseBtn) {
+      void getComputedStyle(projectModal).visibility;
+      modalCloseBtn.focus({ preventScroll: true });
+    }
   }
 
   function closeProjectModal() {
-    if (projectModal) projectModal.classList.remove("active");
+    if (!projectModal || !projectModal.classList.contains("active")) return;
+    projectModal.classList.remove("active");
+    projectModal.setAttribute("aria-hidden", "true");
+    if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+      lastFocusedBeforeModal.focus({ preventScroll: true });
+    }
   }
 
   projectCards.forEach(card => {
     card.addEventListener("click", () => {
       const projectId = card.dataset.projectId;
       if (projectId) openProjectModal(projectId);
+    });
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const projectId = card.dataset.projectId;
+        if (projectId) openProjectModal(projectId);
+      }
     });
   });
 
@@ -549,7 +580,29 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeProjectModal();
+    if (!isModalOpen()) return;
+    if (e.key === "Escape") {
+      closeProjectModal();
+      return;
+    }
+    // Jaga fokus keyboard tetap di dalam modal
+    if (e.key === "Tab") {
+      const focusables = [...projectModal.querySelectorAll("button, a[href]:not([hidden])")]
+        .filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (!projectModal.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   // ===== LOGIKA INTERACTIVE CONTACT CHOICE CHIPS & DYNAMIC MAILER =====
@@ -557,7 +610,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactBtn = document.getElementById("contact-button");
   const formSubject = document.getElementById("form-subject");
   const formMessage = document.getElementById("form-message");
-  let activeSubject = "Project Inquiry: UI/UX Design";
+  let activeSubject = "General Inquiry";
 
   contactChips.forEach(chip => {
     chip.addEventListener("click", () => {
@@ -602,7 +655,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // 1. Validasi keberadaan script reCAPTCHA
       if (typeof grecaptcha === 'undefined') {
         if (errorMsg) {
-          errorMsg.innerHTML = '<p>Gagal memuat sistem verifikasi keamanan. Silakan muat ulang (refresh) halaman.</p>';
+          errorMsg.innerHTML = "<p>Couldn't load the spam check. Please refresh the page and try again.</p>";
           errorMsg.style.display = 'block';
         }
         return;
@@ -612,7 +665,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const recaptchaResponse = typeof grecaptcha.getResponse === 'function' ? grecaptcha.getResponse() : '';
       if (!recaptchaResponse || recaptchaResponse.trim() === '') {
         if (errorMsg) {
-          errorMsg.innerHTML = "<p>Silakan centang 'Saya bukan robot' terlebih dahulu.</p>";
+          errorMsg.innerHTML = "<p>Please tick \"I'm not a robot\" first.</p>";
           errorMsg.style.display = 'block';
         }
         return;
@@ -643,7 +696,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }).catch(err => {
         console.error('Contact form submission error:', err);
         if (errorMsg) {
-          errorMsg.innerHTML = '<p>Maaf, pesan gagal terkirim. Silakan coba lagi atau kirim pesan langsung via email.</p>';
+          errorMsg.innerHTML = "<p>Sorry, your message couldn't be sent. Please try again or email me directly.</p>";
           errorMsg.style.display = 'block';
         }
         if (window.grecaptcha && typeof grecaptcha.reset === 'function') {

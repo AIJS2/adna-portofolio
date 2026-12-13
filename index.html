@@ -43,6 +43,7 @@
       content="Exploring the creative and technical journey of Adna."
     />
     <meta name="twitter:image" content="https://adnaiz.site/images/ADNA_OG.jpg" />
+    <meta name="theme-color" content="#ffffff" />
 
     <!-- Stylesheets and Fonts -->
     <link rel="stylesheet" href="style.css" />
@@ -118,8 +119,7 @@
           </div>
           <div class="profile-right">
             <div class="image-wrapper">
-              <img src="images/azizz.png" alt="Photo of Aziz" class="profile-photo" />
-              <div class="color-block"></div>
+              <img src="images/azizz.png" alt="Photo of Aziz" class="profile-photo" width="440" height="566" />
             </div>
           </div>
         </div>
@@ -133,7 +133,7 @@
             <h2 class="showcase-title">SELECTED PROJECTS</h2>
           </div>
           <div class="showcase-grid">
-            <div class="project-card" data-project-id="1">
+            <div class="project-card" data-project-id="1" role="button" tabindex="0" aria-haspopup="dialog">
               <div class="project-num">01</div>
               <div class="project-content">
                 <span class="project-category">PERSONAL BRANDING</span>
@@ -147,7 +147,7 @@
                 </div>
               </div>
             </div>
-            <div class="project-card" data-project-id="2">
+            <div class="project-card" data-project-id="2" role="button" tabindex="0" aria-haspopup="dialog">
               <div class="project-num">02</div>
               <div class="project-content">
                 <span class="project-category">FULL-STACK TELEMETRY</span>
@@ -161,7 +161,7 @@
                 </div>
               </div>
             </div>
-            <div class="project-card" data-project-id="3">
+            <div class="project-card" data-project-id="3" role="button" tabindex="0" aria-haspopup="dialog">
               <div class="project-num">03</div>
               <div class="project-content">
                 <span class="project-category">MOTION STUDY</span>
@@ -257,10 +257,10 @@
                 </button>
               </form>
               <div id="form-success" class="form-success">
-                <p>Pesan terkirim! Terima kasih telah menghubungi saya.</p>
+                <p>Message sent! Thanks for reaching out — I'll get back to you soon.</p>
               </div>
               <div id="form-error" class="form-error" role="alert">
-                <p>Maaf, pesan gagal terkirim. Silakan coba lagi atau kirim pesan langsung via email.</p>
+                <p>Sorry, your message couldn't be sent. Please try again or email me directly.</p>
               </div>
             </div>
           </div>
@@ -276,6 +276,9 @@
             </a>
             <a href="https://www.linkedin.com/in/abdulazizadnan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/AIJS2" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <i class="fa-brands fa-github"></i>
             </a>
           </div>
         </div>
@@ -309,7 +312,7 @@
     </div>
     
     <!-- ===== PROJECT DETAIL MODAL OVERLAY ===== -->
-    <div id="project-modal" class="modal-overlay">
+    <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
       <div class="modal-sheet">
         <button class="modal-close" aria-label="Close modal">&times;</button>
         <aside class="modal-side-rail" aria-hidden="true">
@@ -346,7 +349,7 @@
               <div class="modal-tags" id="modal-tags"></div>
             </div>
             <div class="modal-section modal-meta-card modal-status-card">
-              <h4><i class="fa-solid fa-sparkles"></i> STATE</h4>
+              <h4><i class="fa-solid fa-wand-magic-sparkles"></i> STATE</h4>
               <p id="modal-state-copy">An ongoing experiment.</p>
             </div>
           </div>
