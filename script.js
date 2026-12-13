@@ -3,7 +3,9 @@
 // =======================================================
 window.addEventListener("load", function () {
   const loaderWrapper = document.getElementById("loader-wrapper");
-  
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   // Cek apakah user sudah pernah melihat intro di sesi ini (dengan try-catch untuk Incognito mode)
   let hasSeenIntro = false;
   try {
@@ -11,65 +13,89 @@ window.addEventListener("load", function () {
   } catch (e) {
     hasSeenIntro = false;
   }
-  
-  if (hasSeenIntro && loaderWrapper) {
-    loaderWrapper.classList.add("fast-hide");
+
+  function finishIntroImmediately() {
+    if (loaderWrapper) {
+      loaderWrapper.classList.add("fast-hide");
+      loaderWrapper.classList.add("hidden");
+    }
     document.body.classList.add("is-visible");
+    try {
+      sessionStorage.setItem("adna_seen_intro", "true");
+    } catch (e) {
+      // Silent fail jika private mode
+    }
+  }
+
+  if (hasSeenIntro || prefersReducedMotion || !loaderWrapper) {
+    finishIntroImmediately();
     return;
   }
 
-  // Jika pertama kali: jalankan animasi intro smooth & cinematic (~5.2s)
+  // Jika pertama kali: animasi intro lebih snappy (~2.35s) dan bisa diklik untuk skip
+  const timers = [];
+  let dismissed = false;
+  const dismissIntro = () => {
+    if (dismissed) return;
+    dismissed = true;
+    timers.forEach((id) => clearTimeout(id));
+    finishIntroImmediately();
+  };
+  loaderWrapper.addEventListener("click", dismissIntro, { once: true });
+
   const line = document.querySelector(".unfolding-line");
   const brandName = "ADNA.";
   const textContainer = document.createElement("div");
   textContainer.className = "loader-text";
-  
+
   brandName.split("").forEach((char) => {
     const charSpan = document.createElement("span");
     charSpan.className = "char";
     charSpan.textContent = char;
     textContainer.appendChild(charSpan);
   });
-  
+
   if (line) line.appendChild(textContainer);
   const chars = document.querySelectorAll(".loader-text .char");
-  
-  setTimeout(() => {
+
+  timers.push(setTimeout(() => {
     if (line) line.classList.add("is-unfolded");
-  }, 100);
-  
-  setTimeout(() => {
+  }, 60));
+
+  timers.push(setTimeout(() => {
     chars.forEach((char, index) => {
-      setTimeout(() => {
+      timers.push(setTimeout(() => {
         char.classList.add("is-visible");
-      }, index * 100);
+      }, index * 65));
     });
-  }, 1200);
-  
-  setTimeout(() => {
+  }, 450));
+
+  timers.push(setTimeout(() => {
     chars.forEach((char, index) => {
-      setTimeout(() => {
+      timers.push(setTimeout(() => {
         char.classList.remove("is-visible");
-      }, index * 90);
+      }, index * 55));
     });
-  }, 2800);
-  
-  setTimeout(() => {
+  }, 1350));
+
+  timers.push(setTimeout(() => {
     if (line) line.classList.remove("is-unfolded");
-  }, 3800);
-  
-  setTimeout(() => {
+  }, 1720));
+
+  timers.push(setTimeout(() => {
     if (loaderWrapper) loaderWrapper.classList.add("is-exiting");
-  }, 4500);
-  
-  setTimeout(() => {
+    document.body.classList.add("is-visible");
+  }, 1950));
+
+  timers.push(setTimeout(() => {
+    dismissed = true;
     if (loaderWrapper) loaderWrapper.classList.add("hidden");
     try {
       sessionStorage.setItem("adna_seen_intro", "true");
     } catch (e) {
       // Silent fail jika private mode
     }
-  }, 5200);
+  }, 2350));
 });
 
 // =======================================================
@@ -153,22 +179,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const sliderWidth = slider.offsetWidth,
       handleWidth = handle.offsetWidth;
     restingX = (targetIndex / (totalPages - 1)) * (sliderWidth - handleWidth);
+    wakeSlider();
 
     setTimeout(() => {
       pageContainer.style.transition =
-        "transform 1.15s cubic-bezier(0.76, 0, 0.24, 1)";
+        "transform 0.76s cubic-bezier(0.76, 0, 0.24, 1)";
       pageContainer.style.transform = `translateX(${-targetIndex * 100}vw)`;
 
       setTimeout(() => {
         pages[currentPageIndex].classList.remove("is-leaving");
         currentPageIndex = targetIndex;
-        
+
         // Logika animasi masuk
         if (currentPageIndex === 2) { // Jika kita tiba di halaman Bridge (Portfolio)
           animateCharsIn();
         }
         pages[currentPageIndex].classList.add("active");
-        
+
         if (currentPageIndex === 0) {
           document.body.classList.add("is-visible");
         }
@@ -181,10 +208,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setTimeout(() => {
           pages[currentPageIndex].classList.remove("is-entering", "enter-from-forward", "enter-from-backward");
-        }, 1250);
+        }, 800);
         isTransitioning = false;
-      }, 1150);
-    }, 500);
+      }, 760);
+    }, 140);
   }
 
   function updateMobilePageNav() {
@@ -212,20 +239,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // --- LOGIKA SLIDER DESKTOP ---
+  // --- LOGIKA SLIDER DESKTOP (DRAG + CLICK TRACK) ---
   slider.addEventListener("mousedown", (e) => {
     isDragging = true;
+    const rect = slider.getBoundingClientRect();
+    const maxTrack = Math.max(1, slider.offsetWidth - handle.offsetWidth);
+    const clickOffset = Math.max(0, Math.min(e.clientX - rect.left - handle.offsetWidth / 2, maxTrack));
+    handleX = clickOffset;
     dragStartX = e.clientX - handleX;
     pageContainer.style.transition = "none";
+    wakeSlider();
   });
 
   window.addEventListener("mouseup", () => {
     if (!isDragging) return;
     isDragging = false;
     pageContainer.style.transform = `translateX(${-currentPageIndex * 100}vw)`;
-    const progress = handleX / (slider.offsetWidth - handle.offsetWidth);
+    const maxTrack = Math.max(1, slider.offsetWidth - handle.offsetWidth);
+    const progress = handleX / maxTrack;
     const closestPage = Math.round(progress * (totalPages - 1));
-    goToPage(closestPage);
+    if (closestPage === currentPageIndex) {
+      restingX = (currentPageIndex / (totalPages - 1)) * maxTrack;
+      wakeSlider();
+    } else {
+      goToPage(closestPage);
+    }
   });
 
   window.addEventListener("mousemove", (e) => {
@@ -235,6 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
         0,
         Math.min(targetX, slider.offsetWidth - handle.offsetWidth)
       );
+      wakeSlider();
     }
   });
 
@@ -273,15 +312,49 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ===== LOGIKA NAVIGASI KEYBOARD UNTUK DESKTOP =====
-  window.addEventListener('keydown', (e) => {
-    if (isTransitioning) return;
-    if (e.key === 'ArrowRight') {
+  // ===== LOGIKA NAVIGASI KEYBOARD & WHEEL UNTUK DESKTOP =====
+  function isEditableTarget(el) {
+    if (!el) return false;
+    const tag = el.tagName;
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
+  }
+
+  function isModalOpen() {
+    const modal = document.getElementById("project-modal");
+    return Boolean(modal && modal.classList.contains("active"));
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (isTransitioning || isModalOpen() || isEditableTarget(e.target)) return;
+    if (e.key === "ArrowRight") {
       goToPage(currentPageIndex + 1);
-    } else if (e.key === 'ArrowLeft') {
+    } else if (e.key === "ArrowLeft") {
       goToPage(currentPageIndex - 1);
     }
   });
+
+  let wheelAccum = 0;
+  let wheelResetTimer = null;
+  let lastWheelNavAt = 0;
+  window.addEventListener("wheel", (e) => {
+    if (isMobile() || isDragging || isTransitioning || isModalOpen() || isEditableTarget(e.target)) return;
+    const now = Date.now();
+    if (now - lastWheelNavAt < 850) return;
+
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    wheelAccum += delta;
+    clearTimeout(wheelResetTimer);
+    wheelResetTimer = setTimeout(() => {
+      wheelAccum = 0;
+    }, 180);
+
+    if (Math.abs(wheelAccum) >= 55) {
+      const dir = wheelAccum > 0 ? 1 : -1;
+      wheelAccum = 0;
+      lastWheelNavAt = now;
+      goToPage(currentPageIndex + dir);
+    }
+  }, { passive: true });
 
   // ===== LOGIKA NAVIGASI GESER UNTUK MOBILE =====
   function isMobile() {
@@ -310,22 +383,56 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // --- ANIMASI SLIDER ---
-  function animateSlider() {
+  // --- ANIMASI SLIDER (ON-DEMAND, SLEEP SAAT DIAM) ---
+  let sliderRafId = null;
+  let lastSliderLabelText = "";
+
+  function renderSliderFrame() {
     if (!isDragging) {
       const force = (restingX - handleX) * springStiffness;
       velocityX = (velocityX + force) * friction;
       handleX += velocityX;
     }
     handle.style.transform = `translateX(${handleX}px) translateY(-50%)`;
-    const progress = handleX / (slider.offsetWidth - handle.offsetWidth);
-    if (isFinite(progress)) {
-      const closestPage = Math.round(progress * (totalPages - 1));
-      if (sliderLabel) sliderLabel.textContent = pageTitles[closestPage];
+    const maxTrack = slider.offsetWidth - handle.offsetWidth;
+    if (maxTrack > 0) {
+      const progress = handleX / maxTrack;
+      if (isFinite(progress)) {
+        const closestPage = Math.max(0, Math.min(totalPages - 1, Math.round(progress * (totalPages - 1))));
+        const nextLabel = pageTitles[closestPage];
+        if (sliderLabel && nextLabel !== lastSliderLabelText) {
+          lastSliderLabelText = nextLabel;
+          sliderLabel.textContent = nextLabel;
+        }
+      }
     }
-    requestAnimationFrame(animateSlider);
+
+    const settled = !isDragging && Math.abs(restingX - handleX) < 0.08 && Math.abs(velocityX) < 0.04;
+    if (settled) {
+      handleX = restingX;
+      velocityX = 0;
+      handle.style.transform = `translateX(${handleX}px) translateY(-50%)`;
+      sliderRafId = null;
+      return;
+    }
+    sliderRafId = requestAnimationFrame(renderSliderFrame);
   }
-  animateSlider();
+
+  function wakeSlider() {
+    if (sliderRafId === null) {
+      sliderRafId = requestAnimationFrame(renderSliderFrame);
+    }
+  }
+
+  window.addEventListener("resize", () => {
+    const maxTrack = Math.max(0, slider.offsetWidth - handle.offsetWidth);
+    restingX = (currentPageIndex / (totalPages - 1)) * maxTrack;
+    handleX = restingX;
+    velocityX = 0;
+    wakeSlider();
+  });
+
+  wakeSlider();
 
   // ===== LOGIKA PROJECT DETAIL MODAL OVERLAY =====
   const projectsData = {
