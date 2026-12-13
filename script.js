@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sliderLabel = document.querySelector(".slider-label");
   const mobilePageButtons = document.querySelectorAll(".mobile-page-button");
   const mobilePageIndicator = document.querySelector(".mobile-page-indicator");
-  const navLinks = document.querySelectorAll(".navbar a, .logo, .cta-link");
+  const navLinks = document.querySelectorAll(".navbar a, .logo, .cta-link, .hero-now");
   const teaserTextEl = document.querySelector(".teaser-text");
   let teaserSpans = []; // Siapkan array untuk menyimpan span huruf
 
@@ -283,6 +283,11 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const targetIndex = parseInt(link.dataset.target, 10);
       goToPage(targetIndex);
+      // Link "Currently building" langsung membuka case study setelah transisi halaman selesai
+      const projectToOpen = link.dataset.openProject;
+      if (projectToOpen) {
+        setTimeout(() => openProjectModal(projectToOpen), 1000);
+      }
     });
   });
 
@@ -711,26 +716,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // A small signature interaction for the playful portfolio identity.
-  const logo = document.querySelector(".page .logo");
-  let logoClickCount = 0;
-  let logoClickTimeout;
-  if (logo) {
-    logo.addEventListener("click", () => {
-      logoClickCount += 1;
-      clearTimeout(logoClickTimeout);
-      logoClickTimeout = setTimeout(() => {
-        logoClickCount = 0;
+  // Klik "ADNA." di hero 5x (dalam 1.5 detik) untuk toggle chaos mode.
+  // Dulu pemicunya logo di halaman About, tapi klik pertama langsung pindah halaman jadi tidak pernah kepicu.
+  const chaosTrigger = document.querySelector(".hero-page .brand");
+  let chaosClickCount = 0;
+  let chaosClickTimeout;
+  if (chaosTrigger) {
+    chaosTrigger.addEventListener("click", () => {
+      chaosClickCount += 1;
+      clearTimeout(chaosClickTimeout);
+      chaosClickTimeout = setTimeout(() => {
+        chaosClickCount = 0;
       }, 1500);
 
-      if (logoClickCount === 5) {
-        logoClickCount = 0;
+      if (chaosClickCount === 5) {
+        chaosClickCount = 0;
         document.body.classList.toggle("chaos-mode");
-        logo.setAttribute(
-          "aria-label",
-          document.body.classList.contains("chaos-mode")
-            ? "Turn off chaos mode"
-            : "Turn on chaos mode"
-        );
+        chaosTrigger.classList.remove("chaos-pop");
+        void chaosTrigger.offsetWidth; // restart animasi
+        chaosTrigger.classList.add("chaos-pop");
       }
     });
   }
