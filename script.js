@@ -665,7 +665,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>SENDING...</span> <i class="fa-solid fa-spinner fa-spin"></i>';
+        submitBtn.innerHTML = '<span>SENDING...</span> <i class="fa-solid fa-spinner fa-spin icon" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><use href="#fa-spinner"/></svg></i>';
       }
 
       const formData = new FormData(contactForm);

@@ -2328,3 +2328,25 @@ body.chaos-mode .hero-right .text-mask .tagline {
 .page:not(.active) .hero-now-dot {
   animation-play-state: paused;
 }
+
+/* ===== Ikon SVG inline (pengganti kit Font Awesome) ===== */
+:where(i.icon) {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  font-style: normal;
+  vertical-align: -0.125em;
+}
+:where(i.icon) svg {
+  display: block;
+  height: 1em;
+  width: auto;
+  overflow: visible;
+  fill: currentColor;
+}
+@keyframes iconSpin {
+  to { transform: rotate(360deg); }
+}
+i.icon.fa-spin {
+  animation: iconSpin 1s linear infinite;
+}
