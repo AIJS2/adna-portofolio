@@ -944,10 +944,11 @@ body.on-page-3 .slider-container {
   transition: opacity 0.4s ease;
 }
 .unfolding-line {
-  width: 1px;
+  /* Garis putih di atas latar putih: animasi width tidak terlihat tapi memicu
+     layout ulang tiap frame (CLS di Lighthouse), jadi lebarnya dibuat tetap */
+  width: 100%;
   height: 100%;
   background-color: #fff;
-  transition: width 0.65s cubic-bezier(0.83, 0, 0.17, 1);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1189,7 +1190,7 @@ body.on-page-3 .slider-container {
     transform: translateX(-50%);
     align-items: center;
     gap: 15px;
-    color: #bbb;
+    color: var(--muted-ink);
     font-size: 12px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -2302,4 +2303,28 @@ body.chaos-mode .hero-left .text-mask .welcome {
 }
 body.chaos-mode .hero-right .text-mask .tagline {
   transform: rotate(2deg);
+}
+
+/* ===== Foto profil dalam <picture> tetap mengisi frame ===== */
+.image-wrapper picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== Modal: angka tetap tegak walau lingkaran dekorasinya berputar ===== */
+@keyframes modalNumberCounter {
+  from { transform: rotate(25deg); }
+  to { transform: rotate(-335deg); }
+}
+.modal-overlay.active .modal-visual-number {
+  animation: modalNumberCounter 14s linear infinite;
+}
+
+/* ===== Performa: animasi dekoratif di halaman yang tidak aktif di-pause ===== */
+.page:not(.active)::before,
+.page:not(.active)::after,
+.page:not(.active) .availability-dot,
+.page:not(.active) .hero-now-dot {
+  animation-play-state: paused;
 }
