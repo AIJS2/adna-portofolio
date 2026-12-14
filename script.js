@@ -657,26 +657,8 @@ document.addEventListener("DOMContentLoaded", () => {
     contactForm.addEventListener('submit', function(e) {
       e.preventDefault();
 
-      // 1. Validasi keberadaan script reCAPTCHA
-      if (typeof grecaptcha === 'undefined') {
-        if (errorMsg) {
-          errorMsg.innerHTML = "<p>Couldn't load the spam check. Please refresh the page and try again.</p>";
-          errorMsg.style.display = 'block';
-        }
-        return;
-      }
-
-      // 2. Validasi token reCAPTCHA (wajib dicentang sebelum request dikirim)
-      const recaptchaResponse = typeof grecaptcha.getResponse === 'function' ? grecaptcha.getResponse() : '';
-      if (!recaptchaResponse || recaptchaResponse.trim() === '') {
-        if (errorMsg) {
-          errorMsg.innerHTML = "<p>Please tick \"I'm not a robot\" first.</p>";
-          errorMsg.style.display = 'block';
-        }
-        return;
-      }
-
-      // Bersihkan pesan error jika validasi lolos
+      // Spam ditangani honeypot (bot-field) + filter spam bawaan Netlify
+      // Bersihkan pesan error sebelumnya
       if (errorMsg) errorMsg.style.display = 'none';
 
       const submitBtn = contactForm.querySelector('.simple-submit');
@@ -703,9 +685,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (errorMsg) {
           errorMsg.innerHTML = "<p>Sorry, your message couldn't be sent. Please try again or email me directly.</p>";
           errorMsg.style.display = 'block';
-        }
-        if (window.grecaptcha && typeof grecaptcha.reset === 'function') {
-          grecaptcha.reset();
         }
         if (submitBtn) {
           submitBtn.disabled = false;
