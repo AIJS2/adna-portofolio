@@ -477,6 +477,23 @@ document.addEventListener("DOMContentLoaded", () => {
         "Hardened FastAPI backend with single-flight caching, rate-limited WebSockets, and 124 automated tests.",
         "55 frontend test suites (421 tests) verifying championship countback math and broadcast overlays."
       ],
+      gallery: [
+        {
+          src: "images/projects/analyziz-dashboard.webp",
+          alt: "ANALYZIZ dashboard showing the season finale, world champion card, circuit map, and standings",
+          caption: "Dashboard — season finale, champion card & circuit map"
+        },
+        {
+          src: "images/projects/analyziz-standings.webp",
+          alt: "ANALYZIZ championship standings with title status and driver classification table",
+          caption: "Championship standings & title math"
+        },
+        {
+          src: "images/projects/analyziz-circuit.webp",
+          alt: "ANALYZIZ race detail page with an interactive Yas Marina circuit map and turn markers",
+          caption: "Interactive circuit map with turn telemetry"
+        }
+      ],
       liveUrl: null,
       codeUrl: "https://github.com/AIJS2/adnaizf1"
     },
@@ -530,6 +547,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const highlightsContainer = document.getElementById("modal-highlights");
     highlightsContainer.innerHTML = data.highlights.map(h => `<li>${h}</li>`).join("");
+
+    // Galeri screenshot: gambar baru dimuat saat modal project ini dibuka
+    const galleryContainer = document.getElementById("modal-gallery");
+    if (galleryContainer) {
+      const gallery = data.gallery || [];
+      galleryContainer.hidden = gallery.length === 0;
+      galleryContainer.innerHTML = gallery
+        .map(
+          (shot) => `<figure class="modal-shot">
+            <a href="${shot.src}" target="_blank" rel="noopener">
+              <img src="${shot.src}" alt="${shot.alt}" width="1440" height="900" decoding="async" />
+            </a>
+            <figcaption>${shot.caption}</figcaption>
+          </figure>`
+        )
+        .join("");
+    }
 
     const liveBtn = document.getElementById("modal-live-link");
     const codeBtn = document.getElementById("modal-code-link");
